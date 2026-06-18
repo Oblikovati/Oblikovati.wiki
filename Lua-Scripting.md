@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 522 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 523 methods across 82 groups.
 
 ### addins
 
@@ -515,6 +515,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingAnnotations.addDatumFeature{…}` | `name string`, `xmm float64`, `ymm float64`, `letter string` | Add a GD&T datum feature symbol at a sheet point (xmm/ymm): the datum letter (e.g. "A") in a box with a filled datum triangle, marking a datum that feature control frames reference. |
 | `oblikovati.drawingAnnotations.addFeatureControlFrame{…}` | `name string`, `xmm float64`, `ymm float64`, `characteristic string`, `tolerance string`, `datums []string` | Add a GD&T feature control frame at a sheet point (xmm/ymm): a boxed geometric-tolerance callout with a characteristic (types.GeometricCharacteristic wire spelling, e.g. position|flatness|perpendicularity|parallelism|straightness|circularity), a tolerance value, and ordered datum reference letters. |
 | `oblikovati.drawingAnnotations.addRevisionCloud{…}` | `name string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `tag string` | Add a revision cloud (scalloped markup) over the sheet rectangle xmm/ymm/widthMm/heightMm, with an optional revision tag. |
+| `oblikovati.drawingAnnotations.addSurfaceTexture{…}` | `name string`, `xmm float64`, `ymm float64`, `roughness string`, `materialRemoval string` | Add an ISO 1302 surface texture symbol at a sheet point (xmm/ymm): the roughness checkmark glyph with a finish value (roughness, e.g. "1.6"). materialRemoval = any (basic, default) | required (machined, with bar) | prohibited (as-cast, with vertex circle). |
 | `oblikovati.drawingAnnotations.delete{…}` | `name string` | Delete a drawing annotation by name. |
 | `oblikovati.drawingAnnotations.list{…}` | — | List the active sheet's drawing annotations (name, kind = cog|revisionCloud, the view a CoG marker is on, a revision cloud's tag, and curve count). |
 
