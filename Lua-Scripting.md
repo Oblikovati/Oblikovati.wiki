@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 547 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 549 methods across 85 groups.
 
 ### addins
 
@@ -957,7 +957,9 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.profiles{…}` | `sketchIndex int` | Enumerate a sketch's closed profiles (index, area, closed, hole count) — the profileIndex an extrude/revolve consumes. |
 | `oblikovati.sketch.project{…}` | `sketchIndex int`, `refs []string`, `mode string` | Project part edges/vertices/faces (by reference key) onto a sketch as reference geometry: {sketchIndex, refs:[…], mode}. |
 | `oblikovati.sketch.rectangle{…}` | `sketchIndex int`, `width string`, `height string` | Add a closed rectangle to a sketch (width, height as unit expressions, e.g. "40 mm"), forming a profile to extrude. |
+| `oblikovati.sketch.referenceKey{…}` | `sketchIndex int` | Get a sketch's persistent reference key — a document-scoped UUID stable across save/load, for durable references. |
 | `oblikovati.sketch.regionProperties{…}` | `sketchIndex int`, `profileIndex int`, `accuracy string` | Computes the full section property set (area, perimeter, centroid, moments of inertia, principal axes) of a closed profile at the given accuracy (M06-F08, Oblikovati/Oblikovati#623). |
+| `oblikovati.sketch.resolveReference{…}` | `referenceKey string` | Rebind a stored persistent sketch/entity reference key to its current sketch index and entity id. |
 | `oblikovati.sketch.setCustomLineType{…}` | `sketchIndex int`, `fullFileName string`, `lineTypeName string`, `replaceExisting bool` | Loads a named line-type definition from an industry-standard .lin file onto the sketch and switches its lineType override to "custom". |
 | `oblikovati.sketch.setInferenceOptions{…}` | `inferEnabled bool`, `constrainEnabled bool`, `priority string` | Configures sketch inference: whether point snapping and constraint auto-application run, and which constraint family wins when two could apply (M06-F10, Oblikovati/Oblikovati#625). |
 | `oblikovati.sketch.setProperty{…}` | `sketchIndex int`, `property string`, `value string` | Set a sketch property by name (e.g. property="name"|"visible"|"color"|"lineType"|"lineWeight"). |
