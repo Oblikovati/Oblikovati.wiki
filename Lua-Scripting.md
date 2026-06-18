@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 512 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 516 methods across 82 groups.
 
 ### addins
 
@@ -519,6 +519,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.drawingDimensions.addAngular{…}` | `name string`, `viewName string`, `x1 float64`, `y1 float64`, `x2 float64`, `y2 float64` | Add an angular dimension on a drawing view between the two straight model edges nearest the pick points (x1,y1,x2,y2 sheet mm). The measured angle (degrees) is reported in valueDeg and updates with the model. |
+| `oblikovati.drawingDimensions.addBaseline{…}` | `viewName string`, `type string`, `points [][]float64` | Add a baseline dimension set on a drawing view: linear dimensions from the first pick point to each of the other points (each [x,y] sheet mm, snapped to model vertices), stacked. type = aligned|horizontal|vertical. The values update with the model. |
+| `oblikovati.drawingDimensions.addChain{…}` | `viewName string`, `type string`, `points [][]float64` | Add a chain dimension set on a drawing view: linear dimensions between consecutive pick points (each [x,y] sheet mm, snapped to model vertices), running in a line. type = aligned|horizontal|vertical. The values update with the model. |
 | `oblikovati.drawingDimensions.addLinear{…}` | `name string`, `viewName string`, `type string`, `x1 float64`, `y1 float64`, `x2 float64`, `y2 float64`, `offsetMm float64` | Add a linear dimension on a drawing view between two pick points (x1,y1,x2,y2 in sheet mm, each snapped to the nearest projected model vertex). type = aligned (true distance, default) | horizontal | vertical; offsetMm stands the dimension line off the points. The measured value is the true model size and updates with the model. |
 | `oblikovati.drawingDimensions.addRadial{…}` | `name string`, `viewName string`, `type string`, `pickXmm float64`, `pickYmm float64` | Add a radius or diameter dimension on a drawing view, attached to the circular model edge nearest the pick point (pickXmm/pickYmm sheet mm). type = radius (default) | diameter. The value is the true model size and updates with the model. |
 | `oblikovati.drawingDimensions.delete{…}` | `name string` | Delete a drawing dimension by name. |
@@ -988,6 +990,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.transaction.abort{…}` | — | Discards the innermost open transaction instead of committing it: the model reverts to the group's pre-Begin state and no undo step is recorded. |
 | `oblikovati.transaction.begin{…}` | `label string` | Opens a bounded transaction: every edit recorded until the matching End is coalesced into a single undo step named label. |
 | `oblikovati.transaction.end{…}` | — | Closes the innermost open transaction and returns the resulting undo/redo state. |
+| `oblikovati.transaction.history{…}` | `document uint64` | Read a document's full undo history (every step since it was opened, the cursor position, and which steps are saved). document=0 means the active document. |
+| `oblikovati.transaction.jumpTo{…}` | `document uint64`, `position int` | Jump a document's undo cursor to an absolute position (0=open state), undoing/redoing as many steps as needed. document=0 means the active document. |
 | `oblikovati.transaction.redo{…}` | — | Redo the next change (step the transaction cursor forward). |
 | `oblikovati.transaction.state{…}` | — | Read the active document's undo/redo state (whether undo/redo are available and the cursor position). |
 | `oblikovati.transaction.undo{…}` | — | Undo the active document's last change (step the transaction cursor back). |
