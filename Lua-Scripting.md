@@ -642,7 +642,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.features.add{…}` | `kind string`, `args json.RawMessage` | Create a feature on the active part. Get the kind and its args schema from list_feature_kinds. |
 | `oblikovati.features.delete{…}` | `id uint64` | Removes a placed feature from the history and recomputes, e.g. |
-| `oblikovati.features.edit{…}` | `id uint64`, `scalars []ScalarEdit` | Sets editable scalars of a placed feature in place and recomputes, e.g. |
+| `oblikovati.features.edit{…}` | `id uint64`, `scalars []ScalarEdit`, `repick []FeatureRepick` | Edit a placed feature in place — set scalars and/or re-pick its geometric references (edges/faces/profile/plane) — then recompute. |
 | `oblikovati.features.get{…}` | `id uint64` | Returns one placed feature's state and editable scalars by its stable id (from model.tree), e.g. |
 | `oblikovati.features.list{…}` | — | List the feature operations add_feature can create, each with its JSON args schema. |
 | `oblikovati.features.rename{…}` | `id uint64`, `name string` | Sets a feature's display name (the id stays stable), e.g. |
