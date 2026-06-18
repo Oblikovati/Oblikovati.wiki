@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 535 methods across 83 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 536 methods across 84 groups.
 
 ### addins
 
@@ -195,6 +195,12 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.addins.get{…}` | `id string` | Returns one registry entry by add-in id. |
 | `oblikovati.addins.list{…}` | — | Returns every registered add-in with its manifest identity and runtime state. |
 | `oblikovati.addins.setLoadBehavior{…}` | `id string`, `loadBehavior types.AddInLoadBehavior` | Persists when the host activates the add-in on future startups. |
+
+### analysis
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.analysis.massProperties{…}` | `densityGCm3 float64` | Compute the active part's mass properties — volume (mm³), surface area (mm²), centre of mass (mm) and mass (g) — over all its solid bodies. densityGCm3 is the material density in g/cm³ (0 ⇒ 1.0). |
 
 ### appearances
 
