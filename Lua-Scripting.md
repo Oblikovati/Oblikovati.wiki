@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 517 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 518 methods across 82 groups.
 
 ### addins
 
@@ -519,6 +519,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.drawingDimensions.addAngular{…}` | `name string`, `viewName string`, `x1 float64`, `y1 float64`, `x2 float64`, `y2 float64` | Add an angular dimension on a drawing view between the two straight model edges nearest the pick points (x1,y1,x2,y2 sheet mm). The measured angle (degrees) is reported in valueDeg and updates with the model. |
+| `oblikovati.drawingDimensions.addArcLength{…}` | `name string`, `viewName string`, `pickXmm float64`, `pickYmm float64` | Add an arc-length dimension on a drawing view, attached to the circular/arc model edge nearest the pick point (pickXmm/pickYmm sheet mm). It measures the edge's swept length (a full circle's circumference) with the dimension line following the arc. The value is the true model size and updates with the model. |
 | `oblikovati.drawingDimensions.addBaseline{…}` | `viewName string`, `type string`, `points [][]float64` | Add a baseline dimension set on a drawing view: linear dimensions from the first pick point to each of the other points (each [x,y] sheet mm, snapped to model vertices), stacked. type = aligned|horizontal|vertical. The values update with the model. |
 | `oblikovati.drawingDimensions.addChain{…}` | `viewName string`, `type string`, `points [][]float64` | Add a chain dimension set on a drawing view: linear dimensions between consecutive pick points (each [x,y] sheet mm, snapped to model vertices), running in a line. type = aligned|horizontal|vertical. The values update with the model. |
 | `oblikovati.drawingDimensions.addLinear{…}` | `name string`, `viewName string`, `type string`, `x1 float64`, `y1 float64`, `x2 float64`, `y2 float64`, `offsetMm float64` | Add a linear dimension on a drawing view between two pick points (x1,y1,x2,y2 in sheet mm, each snapped to the nearest projected model vertex). type = aligned (true distance, default) | horizontal | vertical; offsetMm stands the dimension line off the points. The measured value is the true model size and updates with the model. |
