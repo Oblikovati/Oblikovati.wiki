@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 525 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 526 methods across 82 groups.
 
 ### addins
 
@@ -515,6 +515,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingAnnotations.addCoG{…}` | `name string`, `viewName string` | Add a centre-of-gravity marker on a drawing view (viewName); it is placed at the referenced model's centre of mass projected into that view and updates with the model. |
 | `oblikovati.drawingAnnotations.addDatumFeature{…}` | `name string`, `xmm float64`, `ymm float64`, `letter string` | Add a GD&T datum feature symbol at a sheet point (xmm/ymm): the datum letter (e.g. "A") in a box with a filled datum triangle, marking a datum that feature control frames reference. |
 | `oblikovati.drawingAnnotations.addFeatureControlFrame{…}` | `name string`, `xmm float64`, `ymm float64`, `characteristic string`, `tolerance string`, `datums []string` | Add a GD&T feature control frame at a sheet point (xmm/ymm): a boxed geometric-tolerance callout with a characteristic (types.GeometricCharacteristic wire spelling, e.g. position|flatness|perpendicularity|parallelism|straightness|circularity), a tolerance value, and ordered datum reference letters. |
+| `oblikovati.drawingAnnotations.addHoleTable{…}` | `name string`, `viewName string`, `xmm float64`, `ymm float64` | Add a hole table at a sheet point (xmm/ymm = top-left) listing every circular edge in a base view: HOLE / X / Y (from the view's datum origin) / ⌀ (diameter). The rowCount in the result is the hole count; the table updates with the model. |
 | `oblikovati.drawingAnnotations.addPartsList{…}` | `name string`, `xmm float64`, `ymm float64` | Add a parts list table at a sheet point (xmm/ymm = top-left): a grid sourced from the referenced assembly's parts-only BOM (item number, part number, description, quantity). The rowCount in the result is the number of BOM items; the table updates with the assembly. |
 | `oblikovati.drawingAnnotations.addRevisionCloud{…}` | `name string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `tag string` | Add a revision cloud (scalloped markup) over the sheet rectangle xmm/ymm/widthMm/heightMm, with an optional revision tag. |
 | `oblikovati.drawingAnnotations.addSurfaceTexture{…}` | `name string`, `xmm float64`, `ymm float64`, `roughness string`, `materialRemoval string` | Add an ISO 1302 surface texture symbol at a sheet point (xmm/ymm): the roughness checkmark glyph with a finish value (roughness, e.g. "1.6"). materialRemoval = any (basic, default) | required (machined, with bar) | prohibited (as-cast, with vertex circle). |
