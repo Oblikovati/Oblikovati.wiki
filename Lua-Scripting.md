@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 530 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 531 methods across 82 groups.
 
 ### addins
 
@@ -516,6 +516,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingAnnotations.addCustomTable{…}` | `name string`, `xmm float64`, `ymm float64`, `headers []string`, `rows [][]string` | Add a general-purpose table at a sheet point (xmm/ymm = top-left) with the given column headers and rows (each row's cells align to the headers). The rowCount in the result is the data-row count. |
 | `oblikovati.drawingAnnotations.addDatumFeature{…}` | `name string`, `xmm float64`, `ymm float64`, `letter string` | Add a GD&T datum feature symbol at a sheet point (xmm/ymm): the datum letter (e.g. "A") in a box with a filled datum triangle, marking a datum that feature control frames reference. |
 | `oblikovati.drawingAnnotations.addFeatureControlFrame{…}` | `name string`, `xmm float64`, `ymm float64`, `characteristic string`, `tolerance string`, `datums []string` | Add a GD&T feature control frame at a sheet point (xmm/ymm): a boxed geometric-tolerance callout with a characteristic (types.GeometricCharacteristic wire spelling, e.g. position|flatness|perpendicularity|parallelism|straightness|circularity), a tolerance value, and ordered datum reference letters. |
+| `oblikovati.drawingAnnotations.addHoleNotes{…}` | `name string`, `viewName string` | Add hole notes to a base view (viewName): a leadered Ø-diameter callout on every hole, computed from the hole's circular edge and re-resolved when the model changes. The rowCount in the result is the hole count. |
 | `oblikovati.drawingAnnotations.addHoleTable{…}` | `name string`, `viewName string`, `xmm float64`, `ymm float64` | Add a hole table at a sheet point (xmm/ymm = top-left) listing every circular edge in a base view: HOLE / X / Y (from the view's datum origin) / ⌀ (diameter). The rowCount in the result is the hole count; the table updates with the model. |
 | `oblikovati.drawingAnnotations.addNote{…}` | `name string`, `xmm float64`, `ymm float64`, `text string`, `leaderXmm float64`, `leaderYmm float64` | Add a free text note anchored at a sheet point (xmm/ymm); if leaderXmm/leaderYmm are given, a leader is drawn from the note to that point. |
 | `oblikovati.drawingAnnotations.addPartsList{…}` | `name string`, `xmm float64`, `ymm float64` | Add a parts list table at a sheet point (xmm/ymm = top-left): a grid sourced from the referenced assembly's parts-only BOM (item number, part number, description, quantity). The rowCount in the result is the number of BOM items; the table updates with the assembly. |
