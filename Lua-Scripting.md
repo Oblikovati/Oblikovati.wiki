@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 549 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 550 methods across 85 groups.
 
 ### addins
 
@@ -993,6 +993,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch3d.list{…}` | — | List the active part's 3D sketches (index, name, entity count, DOF). |
 | `oblikovati.sketch3d.paths{…}` | `sketchIndex int` | Enumerate a 3D sketch's open paths — the sweep/loft path candidates. |
 | `oblikovati.sketch3d.profiles{…}` | `sketchIndex int` | Enumerate a 3D sketch's closed profiles. |
+| `oblikovati.sketch3d.referenceKey{…}` | `sketchIndex int` | Get a 3D sketch's persistent reference key — a document-scoped UUID stable across save/load, for durable references. |
 | `oblikovati.sketch3d.regionProperties{…}` | `sketchIndex int`, `profileIndex int`, `accuracy string` | Computes the section property set of a planar closed 3D profile, reported in the profile plane's coordinates (M06-F08). |
 | `oblikovati.sketch3d.setProperty{…}` | `sketchIndex int`, `property string`, `value string` | Set a 3D sketch property by name (e.g. name, visible). |
 | `oblikovati.sketch3d.setSplineHandle{…}` | `sketchIndex int`, `spline uint64`, `fitPointIndex int`, `active bool`, `tangent []float64`, `weight float64` | Activates, edits, or deactivates the tangency handle on one fit point of a 3D interpolation spline (M06-F11). |
