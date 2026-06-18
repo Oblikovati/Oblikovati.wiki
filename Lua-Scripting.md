@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 543 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 546 methods across 85 groups.
 
 ### addins
 
@@ -809,8 +809,11 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.model.assignAppearance{…}` | `scope string`, `key string`, `appearanceId string` | Assign an appearance to the active part (or a selected body). |
 | `oblikovati.model.assignMaterial{…}` | `bodyKey string`, `materialId string` | Assign a material to the active part (or a selected body). |
+| `oblikovati.model.clearSelection{…}` | — | Clear the current selection. |
+| `oblikovati.model.deselect{…}` | `refs []string` | Remove model entities (by reference string) from the current selection. |
 | `oblikovati.model.physicalProperties{…}` | — | Read the active part's physical properties (mass, volume, area, center of mass). |
 | `oblikovati.model.referenceKeys{…}` | — | List the active part's persistent topology reference keys (stable ids for faces/edges/vertices) — the refs project_geometry, include, and work planes consume. |
+| `oblikovati.model.select{…}` | `refs []string`, `mode string` | Select model entities by their reference strings (mode add|replace). |
 | `oblikovati.model.selection{…}` | — | Read the current selection. |
 | `oblikovati.model.tree{…}` | — | Read the active part's structure: parameters, sketches, features, body count. |
 
