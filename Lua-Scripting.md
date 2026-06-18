@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 526 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 528 methods across 82 groups.
 
 ### addins
 
@@ -518,6 +518,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingAnnotations.addHoleTable{…}` | `name string`, `viewName string`, `xmm float64`, `ymm float64` | Add a hole table at a sheet point (xmm/ymm = top-left) listing every circular edge in a base view: HOLE / X / Y (from the view's datum origin) / ⌀ (diameter). The rowCount in the result is the hole count; the table updates with the model. |
 | `oblikovati.drawingAnnotations.addPartsList{…}` | `name string`, `xmm float64`, `ymm float64` | Add a parts list table at a sheet point (xmm/ymm = top-left): a grid sourced from the referenced assembly's parts-only BOM (item number, part number, description, quantity). The rowCount in the result is the number of BOM items; the table updates with the assembly. |
 | `oblikovati.drawingAnnotations.addRevisionCloud{…}` | `name string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `tag string` | Add a revision cloud (scalloped markup) over the sheet rectangle xmm/ymm/widthMm/heightMm, with an optional revision tag. |
+| `oblikovati.drawingAnnotations.addRevisionTable{…}` | `name string`, `xmm float64`, `ymm float64`, `rows []RevisionTableRow` | Add a revision table at a sheet point (xmm/ymm = top-left) with rows of {revision, date, description}, recording the drawing's change history. The rowCount in the result is the revision count. |
+| `oblikovati.drawingAnnotations.addRevisionTag{…}` | `name string`, `xmm float64`, `ymm float64`, `revision string` | Add a revision tag (a triangle holding the revision letter) centred at a sheet point (xmm/ymm), flagging where that revision changed the drawing. |
 | `oblikovati.drawingAnnotations.addSurfaceTexture{…}` | `name string`, `xmm float64`, `ymm float64`, `roughness string`, `materialRemoval string` | Add an ISO 1302 surface texture symbol at a sheet point (xmm/ymm): the roughness checkmark glyph with a finish value (roughness, e.g. "1.6"). materialRemoval = any (basic, default) | required (machined, with bar) | prohibited (as-cast, with vertex circle). |
 | `oblikovati.drawingAnnotations.delete{…}` | `name string` | Delete a drawing annotation by name. |
 | `oblikovati.drawingAnnotations.list{…}` | — | List the active sheet's drawing annotations (name, kind = cog|revisionCloud, the view a CoG marker is on, a revision cloud's tag, and curve count). |
