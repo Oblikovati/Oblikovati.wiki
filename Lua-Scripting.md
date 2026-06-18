@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 550 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 551 methods across 85 groups.
 
 ### addins
 
@@ -941,6 +941,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.create{…}` | `plane string`, `workPlaneIndex *int` | Create a sketch and return its sketchIndex. Default is an origin plane (plane: XY|XZ|YZ, default XY); set workPlaneIndex to sketch on a user work plane instead — the way to sketch on a plane built on a feature-created face (see create_work_plane + get_reference_keys) so later features reference earlier geometry. |
 | `oblikovati.sketch.delete{…}` | `sketchIndex int` | Delete a sketch by sketchIndex. |
 | `oblikovati.sketch.deleteConstraint{…}` | `sketchIndex int`, `constraintIndex int` | Delete a geometric constraint by its index (see list_sketch_constraints). |
+| `oblikovati.sketch.dependents{…}` | `sketchIndex int` | List the features that consume a sketch — what a delete/edit would affect. |
 | `oblikovati.sketch.dimensions{…}` | `sketchIndex int` | Enumerate a sketch's dimensional constraints (index, kind, backing parameter, expression, value, driven flag). |
 | `oblikovati.sketch.driveDimension{…}` | `sketchIndex int`, `dimensionIndex int`, `expression string`, `setDriven bool`, `driven bool`, `setLimits bool`, `min float64`, `max float64` | Change a dimension's expression (and optionally its driven flag / animation limits) and recompute. |
 | `oblikovati.sketch.edit{…}` | `sketchIndex int` | Open a sketch for editing (enter its sketch environment). |
