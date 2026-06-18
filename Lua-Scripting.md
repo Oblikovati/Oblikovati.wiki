@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 536 methods across 84 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 537 methods across 84 groups.
 
 ### addins
 
@@ -201,6 +201,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.analysis.massProperties{…}` | `densityGCm3 float64`, `accuracy string` | Compute the active part's mass properties over all its solid bodies — volume (mm³), surface area (mm²), centre of mass (mm), mass (g), and mass moment of inertia about the centroid (g·mm²) with principal moments/axes. densityGCm3 overrides the material density (0 ⇒ the assigned material's, else 1.0); accuracy is low|medium|high. |
+| `oblikovati.analysis.measure{…}` | `bodyIndex int`, `type string`, `keyA string`, `keyB string` | Measure an entity of the active part's body (bodyIndex) by hex reference key: type "length" (edge keyA), "area" (face keyA), or "distance" (between vertices keyA and keyB). Returns the value with its unit (mm or mm²). |
 
 ### appearances
 
