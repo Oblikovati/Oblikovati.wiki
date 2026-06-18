@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 521 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 522 methods across 82 groups.
 
 ### addins
 
@@ -512,6 +512,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingAnnotations.addCenterMarks{…}` | `viewName string` | Add a centre mark (crosshair) at the centre of every circular model edge in a drawing view (the auto centre-mark-all-holes action). Each mark attaches to its edge and re-projects when the model changes. |
 | `oblikovati.drawingAnnotations.addCenterlines{…}` | `name string`, `viewName string` | Add the horizontal and vertical dash-dot symmetry centerlines through a drawing view's centre, spanning its extent. The lines re-derive from the view's bounds, so they track the model. |
 | `oblikovati.drawingAnnotations.addCoG{…}` | `name string`, `viewName string` | Add a centre-of-gravity marker on a drawing view (viewName); it is placed at the referenced model's centre of mass projected into that view and updates with the model. |
+| `oblikovati.drawingAnnotations.addDatumFeature{…}` | `name string`, `xmm float64`, `ymm float64`, `letter string` | Add a GD&T datum feature symbol at a sheet point (xmm/ymm): the datum letter (e.g. "A") in a box with a filled datum triangle, marking a datum that feature control frames reference. |
 | `oblikovati.drawingAnnotations.addFeatureControlFrame{…}` | `name string`, `xmm float64`, `ymm float64`, `characteristic string`, `tolerance string`, `datums []string` | Add a GD&T feature control frame at a sheet point (xmm/ymm): a boxed geometric-tolerance callout with a characteristic (types.GeometricCharacteristic wire spelling, e.g. position|flatness|perpendicularity|parallelism|straightness|circularity), a tolerance value, and ordered datum reference letters. |
 | `oblikovati.drawingAnnotations.addRevisionCloud{…}` | `name string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `tag string` | Add a revision cloud (scalloped markup) over the sheet rectangle xmm/ymm/widthMm/heightMm, with an optional revision tag. |
 | `oblikovati.drawingAnnotations.delete{…}` | `name string` | Delete a drawing annotation by name. |
