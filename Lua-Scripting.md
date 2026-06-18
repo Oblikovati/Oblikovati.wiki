@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 531 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 534 methods across 83 groups.
 
 ### addins
 
@@ -540,6 +540,14 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.drawingDimensions.addRadial{…}` | `name string`, `viewName string`, `type string`, `pickXmm float64`, `pickYmm float64` | Add a radius or diameter dimension on a drawing view, attached to the circular model edge nearest the pick point (pickXmm/pickYmm sheet mm). type = radius (default) | diameter. The value is the true model size and updates with the model. |
 | `oblikovati.drawingDimensions.delete{…}` | `name string` | Delete a drawing dimension by name. |
 | `oblikovati.drawingDimensions.list{…}` | — | List the active sheet's drawing dimensions (name, type = aligned|horizontal|vertical, the view, measured value in mm, displayed text, curve count). |
+
+### drawingSketches
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.drawingSketches.add{…}` | `name string` | Add a new empty 2D sketch to the active sheet (sheet-millimetre space); add geometry to it with drawing_add_sketch_entity. |
+| `oblikovati.drawingSketches.addEntity{…}` | `sketchName string`, `kind string`, `points [][]float64`, `radiusMm float64` | Add an entity to a drawing sketch (sketchName): kind line|circle|rectangle, points = sheet-mm [x,y] pairs (2 for line endpoints / rectangle corners, 1 for a circle centre with radiusMm). |
+| `oblikovati.drawingSketches.list{…}` | — | List the active sheet's drawing sketches (name, entity count, curve count). |
 
 ### drawingStyles
 
