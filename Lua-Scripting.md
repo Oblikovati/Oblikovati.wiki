@@ -200,7 +200,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.analysis.massProperties{…}` | `densityGCm3 float64` | Compute the active part's mass properties — volume (mm³), surface area (mm²), centre of mass (mm) and mass (g) — over all its solid bodies. densityGCm3 is the material density in g/cm³ (0 ⇒ 1.0). |
+| `oblikovati.analysis.massProperties{…}` | `densityGCm3 float64`, `accuracy string` | Compute the active part's mass properties over all its solid bodies — volume (mm³), surface area (mm²), centre of mass (mm), mass (g), and mass moment of inertia about the centroid (g·mm²) with principal moments/axes. densityGCm3 overrides the material density (0 ⇒ the assigned material's, else 1.0); accuracy is low|medium|high. |
 
 ### appearances
 
