@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 518 methods across 82 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 519 methods across 82 groups.
 
 ### addins
 
@@ -509,6 +509,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
+| `oblikovati.drawingAnnotations.addCenterMarks{…}` | `viewName string` | Add a centre mark (crosshair) at the centre of every circular model edge in a drawing view (the auto centre-mark-all-holes action). Each mark attaches to its edge and re-projects when the model changes. |
 | `oblikovati.drawingAnnotations.addCoG{…}` | `name string`, `viewName string` | Add a centre-of-gravity marker on a drawing view (viewName); it is placed at the referenced model's centre of mass projected into that view and updates with the model. |
 | `oblikovati.drawingAnnotations.addRevisionCloud{…}` | `name string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `tag string` | Add a revision cloud (scalloped markup) over the sheet rectangle xmm/ymm/widthMm/heightMm, with an optional revision tag. |
 | `oblikovati.drawingAnnotations.delete{…}` | `name string` | Delete a drawing annotation by name. |
