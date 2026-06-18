@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 534 methods across 83 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 535 methods across 83 groups.
 
 ### addins
 
@@ -547,6 +547,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.drawingSketches.add{…}` | `name string` | Add a new empty 2D sketch to the active sheet (sheet-millimetre space); add geometry to it with drawing_add_sketch_entity. |
 | `oblikovati.drawingSketches.addEntity{…}` | `sketchName string`, `kind string`, `points [][]float64`, `radiusMm float64` | Add an entity to a drawing sketch (sketchName): kind line|circle|rectangle, points = sheet-mm [x,y] pairs (2 for line endpoints / rectangle corners, 1 for a circle centre with radiusMm). |
+| `oblikovati.drawingSketches.addHatchRegion{…}` | `sketchName string`, `xmm float64`, `ymm float64`, `widthMm float64`, `heightMm float64`, `pattern string`, `scaleMm float64` | Fill a rectangle (xmm/ymm/widthMm/heightMm, sheet mm) with a hatch pattern (general|cross|ansi31) on a drawing sketch; scaleMm overrides the line spacing. The region's fill lines render as sketch curves. |
 | `oblikovati.drawingSketches.list{…}` | — | List the active sheet's drawing sketches (name, entity count, curve count). |
 
 ### drawingStyles
