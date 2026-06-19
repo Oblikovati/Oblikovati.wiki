@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 555 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 556 methods across 85 groups.
 
 ### addins
 
@@ -942,6 +942,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.blockInstances{…}` | `sketchIndex int` | Enumerates a sketch's placed block instances. |
 | `oblikovati.sketch.constraintStatus{…}` | `sketchIndex int` | Report a sketch's constraint state and remaining degrees of freedom WITHOUT moving geometry (non-mutating DOF analysis). |
 | `oblikovati.sketch.constraints{…}` | `sketchIndex int` | Enumerate a sketch's geometric constraints (index, kind, related entity ids). |
+| `oblikovati.sketch.copyTo{…}` | `sourceIndex int`, `targetIndex int`, `entityIds []uint64`, `position []float64` | Copy geometry from one 2D sketch into another (optionally a subset, optionally offset). |
 | `oblikovati.sketch.create{…}` | `plane string`, `workPlaneIndex *int` | Create a sketch and return its sketchIndex. Default is an origin plane (plane: XY|XZ|YZ, default XY); set workPlaneIndex to sketch on a user work plane instead — the way to sketch on a plane built on a feature-created face (see create_work_plane + get_reference_keys) so later features reference earlier geometry. |
 | `oblikovati.sketch.delete{…}` | `sketchIndex int` | Delete a sketch by sketchIndex. |
 | `oblikovati.sketch.deleteConstraint{…}` | `sketchIndex int`, `constraintIndex int` | Delete a geometric constraint by its index (see list_sketch_constraints). |
