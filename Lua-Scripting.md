@@ -797,7 +797,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.materials.create{…}` | `baseId string`, `name string` | Duplicate an existing material into a new editable one under a name. |
 | `oblikovati.materials.get{…}` | `id string` | Get one material by id. |
 | `oblikovati.materials.list{…}` | — | List the document's materials. |
-| `oblikovati.materials.update{…}` | `id string`, `displayName string`, `source string`, `density float64`, `mechanical types.Mechanical`, `thermal types.Thermal`, `electrical types.Electrical`, `isotropyClass string`, `anisotropic types.AnisotropicElastic`, `appearanceId string` | Update a material's editable fields (identified by its id). |
+| `oblikovati.materials.update{…}` | `id string`, `displayName string`, `source string`, `density float64`, `mechanical types.Mechanical`, `thermal types.Thermal`, `electrical types.Electrical`, `magnetic types.Magnetic`, `isotropyClass string`, `anisotropic types.AnisotropicElastic`, `appearanceId string` | Update a material's editable fields (identified by its id). |
 
 ### miniToolbar
 
