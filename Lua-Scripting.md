@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 552 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 555 methods across 85 groups.
 
 ### addins
 
@@ -504,14 +504,17 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.documents.listProperties{…}` | `document uint64` | Returns every iProperty of the document, across all its sets (#156). |
 | `oblikovati.documents.listSubTypes{…}` | — | Returns the registered flavored subtypes. |
 | `oblikovati.documents.open{…}` | `fullDocumentName string`, `visible bool`, `deferContent bool` | Loads the document at the given full document name (or returns the already-open one) and makes it active (#138). |
+| `oblikovati.documents.rebuild{…}` | `acceptErrorsAndContinue bool` | Recompute the active document's entire feature program (full rebuild). |
 | `oblikovati.documents.registerSubType{…}` | `id string`, `baseType string`, `displayName string` | Declares a flavored document subtype over a base type; the flavor's lifecycle reaches the owner as client.operation push events (M05-F15). |
 | `oblikovati.documents.removeAttachment{…}` | `document uint64`, `name string` | Deletes a document's named attachment record (and an embedded payload with it). |
 | `oblikovati.documents.removeInterest{…}` | `document uint64`, `clientId string`, `name string` | Deletes the (clientID, name) interest record. |
+| `oblikovati.documents.requiresUpdate{…}` | — | Report whether the active document has out-of-date features needing a recompute. |
 | `oblikovati.documents.save{…}` | `document uint64` | Writes the document at its current file binding (#138). |
 | `oblikovati.documents.saveAs{…}` | `document uint64`, `newFullDocumentName string` | Writes the document under a new full document name, which becomes its identity (#138). |
 | `oblikovati.documents.saveCopyAs{…}` | `document uint64`, `targetFileName string`, `metadata *types.NewFileMetadata` | Writes a copy of the document to a target file without retargeting the in-memory document (M03-F09). |
 | `oblikovati.documents.setProperty{…}` | `document uint64`, `set string`, `name string`, `value types.Variant` | Creates or replaces a document property's typed value, returning its new state (#156). |
 | `oblikovati.documents.setUnits{…}` | `lengthUnit *string`, `angleUnit *string`, `massUnit *string`, `timeUnit *string`, `lengthDisplayPrecision *int`, `angleDisplayPrecision *int`, `lengthDisplayFormat *string` | Applies the non-nil document unit/precision preferences and returns the updated units. |
+| `oblikovati.documents.update{…}` | `acceptErrorsAndContinue bool` | Recompute the active document's out-of-date features; reports sick features. |
 
 ### drawing
 
