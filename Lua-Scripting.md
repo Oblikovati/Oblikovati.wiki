@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 551 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 552 methods across 85 groups.
 
 ### addins
 
@@ -342,9 +342,10 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.body.facetTolerances{…}` | `bodyIndex int` | Lists the tolerances facet sets are cached at, ascending. |
 | `oblikovati.body.findUsingRay{…}` | `bodyIndex int`, `origin []float64`, `direction []float64`, `radius float64`, `findFirstOnly bool` | Fires a pick ray into the body, returning hits nearest first. |
 | `oblikovati.body.isPointInside{…}` | `bodyIndex int`, `shellIndex *int`, `point []float64`, `onTolerance float64` | Classifies a point against the body's material (or one shell's bounded region). |
-| `oblikovati.body.list{…}` | — | Enumerates the active part's bodies. |
+| `oblikovati.body.list{…}` | — | Enumerates the active part's bodies (name, solid flag, visibility, face/edge counts). |
 | `oblikovati.body.locateUsingPoint{…}` | `bodyIndex int`, `point []float64`, `entityKind string`, `proximityTolerance float64` | Finds the topology entity nearest the point within the proximity tolerance (kind empty = any of vertex/edge/face). |
 | `oblikovati.body.rangeBox{…}` | `bodyIndex int`, `precise bool`, `oriented bool` | Returns the body's range box (topology, precise or oriented). |
+| `oblikovati.body.setVisible{…}` | `bodyIndex int`, `visible bool` | Show or hide one body of the active part by index. |
 | `oblikovati.body.shells{…}` | `bodyIndex int` | Lists one body's face shells (the outer skin and any cavity skins). |
 | `oblikovati.body.strokeTolerances{…}` | `bodyIndex int` | Lists the tolerances stroke sets are cached at, ascending. |
 | `oblikovati.body.validate{…}` | `bodyIndex int`, `checkLevel int` | Checks the body (checkLevel 1 = topology, 2 = + self-intersection) and reports any offending entities. |
