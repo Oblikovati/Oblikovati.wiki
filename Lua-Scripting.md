@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 584 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 585 methods across 86 groups.
 
 ### addins
 
@@ -900,6 +900,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.pointClouds.get{…}` | `name string` | Return one attached point cloud's state (placement, scale, point counts) by name. |
 | `oblikovati.pointClouds.list{…}` | — | Enumerate the active part's attached point clouds (name, point counts, scale, visibility). |
 | `oblikovati.pointClouds.listCrops{…}` | `cloud string` | Enumerate a point cloud's crop volumes (name, active, box). |
+| `oblikovati.pointClouds.nearestPoint{…}` | `cloud string`, `point types.Point` | Find a point cloud's scan point nearest a model-space query (snap). |
 | `oblikovati.pointClouds.setCropActive{…}` | `cloud string`, `crop string`, `active bool` | Toggle whether a point cloud crop volume limits display. |
 | `oblikovati.pointClouds.setDensity{…}` | `name string`, `maximumPointCount int` | Set an attached point cloud's display point budget by name (0 = show all). |
 | `oblikovati.pointClouds.setScale{…}` | `name string`, `scale float64` | Set an attached point cloud's uniform scale by name (must be positive). |
