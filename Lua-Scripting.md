@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 579 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 583 methods across 86 groups.
 
 ### addins
 
@@ -891,11 +891,15 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
+| `oblikovati.pointClouds.addCrop{…}` | `cloud string`, `min types.Point`, `max types.Point` | Add a crop volume that limits a point cloud's display to a model-space box. |
 | `oblikovati.pointClouds.attach{…}` | `name string`, `fullFileName string` | Attach a laser-scan / photogrammetry file (.xyz/.pts) to the active part as a referenced point cloud. |
 | `oblikovati.pointClouds.delete{…}` | `name string` | Remove an attached point cloud from the active part by name. |
+| `oblikovati.pointClouds.deleteCrop{…}` | `cloud string`, `crop string` | Remove a crop volume from a point cloud by name. |
 | `oblikovati.pointClouds.fromModelSpace{…}` | `name string`, `point types.Point` | Map a model-space point into a cloud's local space. |
 | `oblikovati.pointClouds.get{…}` | `name string` | Return one attached point cloud's state (placement, scale, point counts) by name. |
 | `oblikovati.pointClouds.list{…}` | — | Enumerate the active part's attached point clouds (name, point counts, scale, visibility). |
+| `oblikovati.pointClouds.listCrops{…}` | `cloud string` | Enumerate a point cloud's crop volumes (name, active, box). |
+| `oblikovati.pointClouds.setCropActive{…}` | `cloud string`, `crop string`, `active bool` | Toggle whether a point cloud crop volume limits display. |
 | `oblikovati.pointClouds.setDensity{…}` | `name string`, `maximumPointCount int` | Set an attached point cloud's display point budget by name (0 = show all). |
 | `oblikovati.pointClouds.setScale{…}` | `name string`, `scale float64` | Set an attached point cloud's uniform scale by name (must be positive). |
 | `oblikovati.pointClouds.setTransform{…}` | `name string`, `transform types.Matrix` | Set an attached point cloud's placement transform by name. |
