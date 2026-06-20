@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 565 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 568 methods across 85 groups.
 
 ### addins
 
@@ -337,6 +337,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.body.calculateFacets{…}` | `bodyIndex int`, `tolerance float64`, `includeTextureMap bool` | Facets the body at the tolerance (cached under it). |
 | `oblikovati.body.calculateStrokes{…}` | `bodyIndex int`, `tolerance float64` | Samples the body's edges at the tolerance (cached). |
 | `oblikovati.body.convexityEdges{…}` | `bodyIndex int`, `collection string` | Returns the body's edges of the requested dihedral class. |
+| `oblikovati.body.delete{…}` | `bodyIndex int` | Delete one body of the active part by index, returning the refreshed body list. |
 | `oblikovati.body.existingFacets{…}` | `bodyIndex int`, `tolerance float64`, `includeTextureMap bool` | Retrieves a previously calculated facet set without re-faceting (errors when no set exists at the tolerance). |
 | `oblikovati.body.existingStrokes{…}` | `bodyIndex int`, `tolerance float64` | Retrieves a previously calculated stroke set. |
 | `oblikovati.body.facetTolerances{…}` | `bodyIndex int` | Lists the tolerances facet sets are cached at, ascending. |
@@ -344,7 +345,9 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.body.isPointInside{…}` | `bodyIndex int`, `shellIndex *int`, `point []float64`, `onTolerance float64` | Classifies a point against the body's material (or one shell's bounded region). |
 | `oblikovati.body.list{…}` | — | Enumerates the active part's bodies (name, solid flag, visibility, face/edge counts). |
 | `oblikovati.body.locateUsingPoint{…}` | `bodyIndex int`, `point []float64`, `entityKind string`, `proximityTolerance float64` | Finds the topology entity nearest the point within the proximity tolerance (kind empty = any of vertex/edge/face). |
+| `oblikovati.body.physicalProperties{…}` | `bodyIndex int`, `densityGCm3 float64`, `accuracy string` | Geometry and mass properties (volume, area, mass, centroid, inertia) of one body of the active part. |
 | `oblikovati.body.rangeBox{…}` | `bodyIndex int`, `precise bool`, `oriented bool` | Returns the body's range box (topology, precise or oriented). |
+| `oblikovati.body.rename{…}` | `bodyIndex int`, `name string` | Set the display name of one body of the active part by index (empty reverts to the default). |
 | `oblikovati.body.setVisible{…}` | `bodyIndex int`, `visible bool` | Show or hide one body of the active part by index. |
 | `oblikovati.body.shells{…}` | `bodyIndex int` | Lists one body's face shells (the outer skin and any cavity skins). |
 | `oblikovati.body.strokeTolerances{…}` | `bodyIndex int` | Lists the tolerances stroke sets are cached at, ascending. |
