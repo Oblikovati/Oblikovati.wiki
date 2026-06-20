@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 569 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 579 methods across 86 groups.
 
 ### addins
 
@@ -886,6 +886,21 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.parameters.setSettings{…}` | `linearStandardTolerance *string`, `angularStandardTolerance *string`, `useStandardTolerances *bool`, `exportStandardTolerances *bool`, `linearDimensionPrecision *int`, `angularDimensionPrecision *int`, `dimensionDisplayType *string`, `displayParameterAsExpression *bool` | Applies the non-nil settings mutations and returns the updated settings. |
 | `oblikovati.parameters.setTolerance{…}` | `name string`, `mode string`, `upper string`, `lower string` | Sets the parameter's engineering tolerance (see wire.ParameterToleranceArgs for the modes) and returns the updated detail. |
 | `oblikovati.parameters.update{…}` | `name string`, `comment *string`, `isKey *bool`, `visible *bool`, `precision *int`, `displayFormat *string`, `exposedAsProperty *bool`, `modelValueType *string`, `customPropertyFormat *CustomPropertyFormatInfo` | Applies the non-nil presentation/exposure mutations and returns the updated detail. |
+
+### pointClouds
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.pointClouds.attach{…}` | `name string`, `fullFileName string` | Attach a laser-scan / photogrammetry file (.xyz/.pts) to the active part as a referenced point cloud. |
+| `oblikovati.pointClouds.delete{…}` | `name string` | Remove an attached point cloud from the active part by name. |
+| `oblikovati.pointClouds.fromModelSpace{…}` | `name string`, `point types.Point` | Map a model-space point into a cloud's local space. |
+| `oblikovati.pointClouds.get{…}` | `name string` | Return one attached point cloud's state (placement, scale, point counts) by name. |
+| `oblikovati.pointClouds.list{…}` | — | Enumerate the active part's attached point clouds (name, point counts, scale, visibility). |
+| `oblikovati.pointClouds.setDensity{…}` | `name string`, `maximumPointCount int` | Set an attached point cloud's display point budget by name (0 = show all). |
+| `oblikovati.pointClouds.setScale{…}` | `name string`, `scale float64` | Set an attached point cloud's uniform scale by name (must be positive). |
+| `oblikovati.pointClouds.setTransform{…}` | `name string`, `transform types.Matrix` | Set an attached point cloud's placement transform by name. |
+| `oblikovati.pointClouds.setVisible{…}` | `name string`, `visible bool` | Show or hide an attached point cloud by name. |
+| `oblikovati.pointClouds.toModelSpace{…}` | `name string`, `point types.Point` | Map a point from a cloud's local space into model space. |
 
 ### positionalReps
 
