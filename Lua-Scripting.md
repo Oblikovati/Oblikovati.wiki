@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 568 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 569 methods across 85 groups.
 
 ### addins
 
@@ -340,6 +340,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.body.delete{…}` | `bodyIndex int` | Delete one body of the active part by index, returning the refreshed body list. |
 | `oblikovati.body.existingFacets{…}` | `bodyIndex int`, `tolerance float64`, `includeTextureMap bool` | Retrieves a previously calculated facet set without re-faceting (errors when no set exists at the tolerance). |
 | `oblikovati.body.existingStrokes{…}` | `bodyIndex int`, `tolerance float64` | Retrieves a previously calculated stroke set. |
+| `oblikovati.body.faceEvaluate{…}` | `bodyIndex int`, `faceKey string`, `mode string`, `inputs []float64` | Batch-evaluates a face's surface (point/normal/tangents by param, or point projection). |
 | `oblikovati.body.facetTolerances{…}` | `bodyIndex int` | Lists the tolerances facet sets are cached at, ascending. |
 | `oblikovati.body.findUsingRay{…}` | `bodyIndex int`, `origin []float64`, `direction []float64`, `radius float64`, `findFirstOnly bool` | Fires a pick ray into the body, returning hits nearest first. |
 | `oblikovati.body.isPointInside{…}` | `bodyIndex int`, `shellIndex *int`, `point []float64`, `onTolerance float64` | Classifies a point against the body's material (or one shell's bounded region). |
