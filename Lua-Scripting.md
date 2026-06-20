@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 583 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 584 methods across 86 groups.
 
 ### addins
 
@@ -895,6 +895,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.pointClouds.attach{…}` | `name string`, `fullFileName string` | Attach a laser-scan / photogrammetry file (.xyz/.pts) to the active part as a referenced point cloud. |
 | `oblikovati.pointClouds.delete{…}` | `name string` | Remove an attached point cloud from the active part by name. |
 | `oblikovati.pointClouds.deleteCrop{…}` | `cloud string`, `crop string` | Remove a crop volume from a point cloud by name. |
+| `oblikovati.pointClouds.fitPlane{…}` | `cloud string` | Fit a work plane to a point cloud's displayed points (least-squares). |
 | `oblikovati.pointClouds.fromModelSpace{…}` | `name string`, `point types.Point` | Map a model-space point into a cloud's local space. |
 | `oblikovati.pointClouds.get{…}` | `name string` | Return one attached point cloud's state (placement, scale, point counts) by name. |
 | `oblikovati.pointClouds.list{…}` | — | Enumerate the active part's attached point clouds (name, point counts, scale, visibility). |
