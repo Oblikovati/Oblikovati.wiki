@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 561 methods across 85 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 563 methods across 85 groups.
 
 ### addins
 
@@ -479,7 +479,9 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.document.getDisplaySettings{…}` | `document string` | Read a document's display settings (background, edge color, ground plane, shadows). |
+| `oblikovati.document.getSketchSettings{…}` | `document uint64` | Returns the document's persisted sketch settings (constraint inference toggles and priority) (#147). |
 | `oblikovati.document.setDisplaySettings{…}` | `document string`, `settings DisplaySettingsView` | Set a document's display settings; see get_display_settings for the shape. |
+| `oblikovati.document.setSketchSettings{…}` | `document uint64`, `settings types.SketchSettings` | Replaces the document's sketch settings (constraint inference toggles and priority), returning their new state (#147). |
 
 ### documents
 
