@@ -420,7 +420,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.commands.create{…}` | `id string`, `displayName string`, `ribbon types.RibbonKey`, `tab string`, `category string`, `environment types.Environment`, `alias string`, `tooltip string`, `tooltipTitle string`, `tooltipExpanded string`, `icon string`, `buttonStyle types.ButtonStyle`, `kind types.ControlKind`, `items []string` | Register a ribbon button definition: id + displayName, with optional ribbon/tab/category/environment placement. Clicking it fires a command.ended event. |
+| `oblikovati.commands.create{…}` | `id string`, `displayName string`, `ribbon types.RibbonKey`, `tab string`, `category string`, `environment types.Environment`, `alias string`, `tooltip string`, `tooltipTitle string`, `tooltipExpanded string`, `icon string`, `iconSvg string`, `buttonStyle types.ButtonStyle`, `kind types.ControlKind`, `items []string` | Register a ribbon button definition: id + displayName, with optional ribbon/tab/category/environment placement. Clicking it fires a command.ended event. |
 | `oblikovati.commands.execute{…}` | `id string` | Run a command by id (the same effect as clicking it in the ribbon). See list_commands. |
 | `oblikovati.commands.list{…}` | — | List all Oblikovati commands and whether each is currently enabled. |
 | `oblikovati.commands.setState{…}` | `id string`, `active bool`, `enabled *bool`, `displayName string` | Updates a command's live ribbon state: Active toggles its highlighted (accent) look, and a non-empty DisplayName relabels it. |
