@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 586 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 587 methods across 86 groups.
 
 ### addins
 
@@ -370,6 +370,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.brep.identicalBodies{…}` | `sources []BrepBodyRef`, `tolerance float64`, `matchTopology bool`, `matchReflection *bool` | Groups congruent bodies. |
 | `oblikovati.brep.imprint{…}` | `bodyOne BrepBodyRef`, `bodyTwo BrepBodyRef`, `imprintCoincidentEdges bool` | Face-splits two bodies along their intersections without removing material. |
 | `oblikovati.brep.list{…}` | — | Enumerates the live transient handles. |
+| `oblikovati.brep.offsetFaces{…}` | `source BrepBodyRef`, `faceKeys []string`, `distance float64`, `reverse bool`, `tolerance float64` | Offsets the named faces of a body by a distance along their normals; the offset faces come back on a new transient body. |
 | `oblikovati.brep.ruledSurface{…}` | `sectionOne BrepWireRef`, `sectionTwo BrepWireRef` | Builds the ruled surface between two wire sections. |
 | `oblikovati.brep.sectionWithPlane{…}` | `source BrepBodyRef`, `planeOrigin []float64`, `planeNormal []float64` | Sections a body with a plane; the section curves come back as wires on a new transient body. |
 | `oblikovati.brep.silhouette{…}` | `source BrepBodyRef`, `faceKey string`, `viewDirection []float64`, `includeBoundary bool` | Traces one face's silhouette from a view direction. |
