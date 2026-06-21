@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 585 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 586 methods across 86 groups.
 
 ### addins
 
@@ -346,6 +346,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.body.isPointInside{…}` | `bodyIndex int`, `shellIndex *int`, `point []float64`, `onTolerance float64` | Classifies a point against the body's material (or one shell's bounded region). |
 | `oblikovati.body.list{…}` | — | Enumerates the active part's bodies (name, solid flag, visibility, face/edge counts). |
 | `oblikovati.body.locateUsingPoint{…}` | `bodyIndex int`, `point []float64`, `entityKind string`, `proximityTolerance float64` | Finds the topology entity nearest the point within the proximity tolerance (kind empty = any of vertex/edge/face). |
+| `oblikovati.body.minimumDistance{…}` | `bodyIndex int`, `points []float64`, `radius float64` | Minimum distance between the body and a transient probe polyline (flat x,y,z list in cm); radius widens the probe into a swept-tool cylinder; returns the distance (cm), 0 when it touches or enters the body — the out-of-process projection of MeasureTools.GetMinimumDistance for a transient operand. |
 | `oblikovati.body.physicalProperties{…}` | `bodyIndex int`, `densityGCm3 float64`, `accuracy string` | Geometry and mass properties (volume, area, mass, centroid, inertia) of one body of the active part. |
 | `oblikovati.body.rangeBox{…}` | `bodyIndex int`, `precise bool`, `oriented bool` | Returns the body's range box (topology, precise or oriented). |
 | `oblikovati.body.rename{…}` | `bodyIndex int`, `name string` | Set the display name of one body of the active part by index (empty reverts to the default). |
