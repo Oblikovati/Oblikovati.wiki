@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 587 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 589 methods across 86 groups.
 
 ### addins
 
@@ -315,12 +315,14 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.attributes.delete{…}` | `document uint64`, `set string`, `name string` | Delete an attribute (or a whole set when name is empty) on a document. |
+| `oblikovati.attributes.delete{…}` | `document uint64`, `set string`, `name string`, `target string` | _(no summary)_ |
 | `oblikovati.attributes.find{…}` | `set string`, `name string` | Find the open documents carrying an attribute in a given set (optionally by name). |
-| `oblikovati.attributes.get{…}` | `document uint64`, `set string`, `name string` | Read a stored attribute by set and name on a document. |
-| `oblikovati.attributes.list{…}` | `document uint64`, `set string` | List the attributes on a document (optionally filtered to one set). |
+| `oblikovati.attributes.get{…}` | `document uint64`, `set string`, `name string`, `target string` | _(no summary)_ |
+| `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | List the document-scoped attributes on a document (optionally filtered to one set). |
+| `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | _(no summary)_ |
+| `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | _(no summary)_ |
 | `oblikovati.attributes.listSets{…}` | `document uint64` | List the attribute set names on a document. |
-| `oblikovati.attributes.set{…}` | `document uint64`, `set string`, `name string`, `value types.Variant` | Store a typed value (the add-in's own data) under a name in a named set on a document. |
+| `oblikovati.attributes.set{…}` | `document uint64`, `set string`, `name string`, `value types.Variant`, `target string` | _(no summary)_ |
 
 ### balloonTip
 
