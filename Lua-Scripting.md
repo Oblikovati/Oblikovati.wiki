@@ -870,21 +870,21 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.parameters.dependents{…}` | `name string` | Returns the names of the parameters whose expressions read this one. |
 | `oblikovati.parameters.derivedTables.add{…}` | `sourceDocument string`, `linked []string` | Links parameters from another document into this one, returning the created table. |
 | `oblikovati.parameters.derivedTables.delete{…}` | `id int` | Removes a table and its derived parameters. |
-| `oblikovati.parameters.derivedTables.list{…}` | — | Returns the active part's derived parameter tables with their links, candidates, and health. |
+| `oblikovati.parameters.derivedTables.list{…}` | — | Returns the active document's derived parameter tables (part or assembly) with their links, candidates, and health. |
 | `oblikovati.parameters.derivedTables.setLinked{…}` | `id int`, `linked []string` | Replaces a table's linked subset — newly linked names gain derived parameters, unlinked ones lose theirs — and returns the updated table. |
 | `oblikovati.parameters.drivenBy{…}` | `name string` | Returns the names of the parameters this parameter's expression reads. |
 | `oblikovati.parameters.export{…}` | — | Returns the document's user parameters as the documented parameter-set XML for exchange with spreadsheet/PDM tooling. |
-| `oblikovati.parameters.get{…}` | `name string` | Get one parameter of the active part by name. |
+| `oblikovati.parameters.get{…}` | `name string` | Get one parameter of the active document (part or assembly) by name. |
 | `oblikovati.parameters.getDetail{…}` | `name string` | Returns the full member-level view of one parameter: units, presentation, tolerance, expression list, custom-property exposure and the dependency neighborhood. |
 | `oblikovati.parameters.getSettings{…}` | — | Returns the document's parameter settings. |
 | `oblikovati.parameters.groups.add{…}` | `internalName string`, `displayName string`, `clientId string` | Creates an empty custom group keyed by an immutable internal name; an empty display name defaults to it. |
 | `oblikovati.parameters.groups.addMember{…}` | `internalName string`, `parameter string` | Adds a parameter to a group (membership in other groups is untouched) and returns the updated group. |
 | `oblikovati.parameters.groups.delete{…}` | `internalName string`, `deleteParameters bool` | Removes a group; args.DeleteParameters opts into also deleting the member parameters (otherwise the members stay, only the group goes). |
-| `oblikovati.parameters.groups.list{…}` | — | Returns the active part's custom parameter groups with their members, in creation order. |
+| `oblikovati.parameters.groups.list{…}` | — | Returns the active document's custom parameter groups (part or assembly) with their members, in creation order. |
 | `oblikovati.parameters.groups.removeMember{…}` | `internalName string`, `parameter string` | Detaches a parameter from a group — the parameter itself is kept — and returns the updated group. |
 | `oblikovati.parameters.groups.setDisplayName{…}` | `internalName string`, `displayName string` | Edits a group's display name (the internal name can never change) and returns the updated group. |
 | `oblikovati.parameters.import{…}` | `xml string` | Applies a parameter-set XML document: new names are created, known names updated. |
-| `oblikovati.parameters.list{…}` | — | List the active part's parameters (expression + evaluated value). |
+| `oblikovati.parameters.list{…}` | — | List the active document's parameters (expression + evaluated value). |
 | `oblikovati.parameters.set{…}` | `name string`, `expression string` | Change a parameter's expression and recompute the model. |
 | `oblikovati.parameters.setAllModelValueType{…}` | `modelValueType string` | Drives every toleranced parameter's model-value selection to one bound (nominal/lower/upper/median) in a single undo step, for limit-stack studies. |
 | `oblikovati.parameters.setExpressionList{…}` | `name string`, `expressions []string`, `allowCustomValues bool`, `customOrder bool` | Replaces the parameter's multi-value choices (empty expressions clear the list) and returns the updated detail. |
