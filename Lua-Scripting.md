@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 590 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 591 methods across 86 groups.
 
 ### addins
 
@@ -480,6 +480,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.dockableWindows.delete{…}` | `id string` | Removes the window entirely. |
 | `oblikovati.dockableWindows.list{…}` | — | Returns every add-in dockable window in creation order. |
 | `oblikovati.dockableWindows.set{…}` | `window DockableWindowSpec` | Creates the window or replaces its title/content if it exists. |
+| `oblikovati.dockableWindows.setValue{…}` | `windowId string`, `controlId string`, `value string` | Set one editable control of an add-in dockable window to a value (as a user edit would), notifying the add-in. |
 | `oblikovati.dockableWindows.setVisible{…}` | `id string`, `visible bool` | Shows or hides the window without touching its content. |
 
 ### document
