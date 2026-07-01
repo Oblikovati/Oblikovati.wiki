@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 591 methods across 86 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 594 methods across 87 groups.
 
 ### addins
 
@@ -480,6 +480,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.dockableWindows.delete{…}` | `id string` | Removes the window entirely. |
 | `oblikovati.dockableWindows.list{…}` | — | Returns every add-in dockable window in creation order. |
 | `oblikovati.dockableWindows.set{…}` | `window DockableWindowSpec` | Creates the window or replaces its title/content if it exists. |
+| `oblikovati.dockableWindows.setReferences{…}` | `windowId string`, `controlId string`, `refs []string` | Replace a reference-list control's rows (as Add-from-selection would), notifying the add-in. |
 | `oblikovati.dockableWindows.setValue{…}` | `windowId string`, `controlId string`, `value string` | Set one editable control of an add-in dockable window to a value (as a user edit would), notifying the add-in. |
 | `oblikovati.dockableWindows.setVisible{…}` | `id string`, `visible bool` | Shows or hides the window without touching its content. |
 
@@ -1063,6 +1064,13 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.styles.list{…}` | — | List the document's color styles (name + diffuse/ambient/specular/emissive colors). |
 | `oblikovati.styles.listLibraries{…}` | — | List the loaded style libraries in cascade order. |
 | `oblikovati.styles.set{…}` | `name string`, `diffuse types.Color`, `ambient types.Color`, `specular types.Color`, `emissive types.Color`, `shininess float64`, `opacity float64`, `location types.StyleLocationEnum` | Create or update a color style; see get_color_style for the shape. |
+
+### taskPanel
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.taskPanel.close{…}` | `id string` | Dismiss an open task panel programmatically. |
+| `oblikovati.taskPanel.show{…}` | `panel TaskPanelSpec` | Show a modal task panel (OK/Cancel) built from declarative controls. |
 
 ### theme
 
