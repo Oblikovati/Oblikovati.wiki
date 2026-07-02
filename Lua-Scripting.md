@@ -315,14 +315,14 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.attributes.delete{…}` | `document uint64`, `set string`, `name string`, `target string` | _(no summary)_ |
+| `oblikovati.attributes.delete{…}` | `document uint64`, `set string`, `name string`, `target string` | Delete an attribute (or a whole set when name is empty) on a document, optionally anchored to an entity by reference key. |
 | `oblikovati.attributes.find{…}` | `set string`, `name string` | Find the open documents carrying an attribute in a given set (optionally by name). |
-| `oblikovati.attributes.get{…}` | `document uint64`, `set string`, `name string`, `target string` | _(no summary)_ |
+| `oblikovati.attributes.get{…}` | `document uint64`, `set string`, `name string`, `target string` | Read a stored attribute by set and name on a document (optionally anchored to an entity by reference key). |
 | `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | List the document-scoped attributes on a document (optionally filtered to one set). |
 | `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | _(no summary)_ |
 | `oblikovati.attributes.list{…}` | `document uint64`, `set string`, `target string`, `allTargets bool` | _(no summary)_ |
 | `oblikovati.attributes.listSets{…}` | `document uint64` | List the attribute set names on a document. |
-| `oblikovati.attributes.set{…}` | `document uint64`, `set string`, `name string`, `value types.Variant`, `target string` | _(no summary)_ |
+| `oblikovati.attributes.set{…}` | `document uint64`, `set string`, `name string`, `value types.Variant`, `target string` | Store a typed value under a name in a named set on a document, optionally anchored to an entity by reference key. |
 
 ### balloonTip
 
