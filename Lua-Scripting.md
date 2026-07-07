@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 594 methods across 87 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 595 methods across 87 groups.
 
 ### addins
 
@@ -910,6 +910,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.pointClouds.nearestPoint{…}` | `cloud string`, `point types.Point` | Find a point cloud's scan point nearest a model-space query (snap). |
 | `oblikovati.pointClouds.setCropActive{…}` | `cloud string`, `crop string`, `active bool` | Toggle whether a point cloud crop volume limits display. |
 | `oblikovati.pointClouds.setDensity{…}` | `name string`, `maximumPointCount int` | Set an attached point cloud's display point budget by name (0 = show all). |
+| `oblikovati.pointClouds.setDisplayMode{…}` | `name string`, `displayMode types.PointCloudDisplayMode` | Set an attached point cloud's viewport colouring mode by name (default, rgb, or intensity). |
 | `oblikovati.pointClouds.setScale{…}` | `name string`, `scale float64` | Set an attached point cloud's uniform scale by name (must be positive). |
 | `oblikovati.pointClouds.setTransform{…}` | `name string`, `transform types.Matrix` | Set an attached point cloud's placement transform by name. |
 | `oblikovati.pointClouds.setVisible{…}` | `name string`, `visible bool` | Show or hide an attached point cloud by name. |
