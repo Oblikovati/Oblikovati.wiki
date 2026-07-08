@@ -1203,7 +1203,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
+| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64`, `visible *bool` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
 | `oblikovati.workPlanes.list{…}` | — | List the work planes of the active part or assembly (origin + user). Each user plane reports its kind plus the inputs redefine_work_plane accepts: its scalars (offset/angle: index, label, unit, value) and its reference slots (index, label, kind: plane|axis|point|face). |
 | `oblikovati.workPlanes.redefine{…}` | `index int`, `scalars []ScalarEdit`, `repick []SlotRepick` | Edit a placed user work plane in place by its index (from list_work_planes): set scalars (e.g. an offset distance or line-plane angle: scalars:[{index,value:"50 mm"}]) and/or re-point reference slots at new geometry (repick:[{slot,ref:"origin/plane/xz"}]). Returns the plane's refreshed geometry; capture_viewport shows it move. |
 
