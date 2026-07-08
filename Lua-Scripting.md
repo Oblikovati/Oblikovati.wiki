@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 595 methods across 87 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 597 methods across 88 groups.
 
 ### addins
 
@@ -1191,6 +1191,13 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.wire.offsetPlanar{…}` | `bodyIndex int`, `handle int`, `wireIndex int`, `normal []float64`, `distance float64`, `cornerClosure string` | Offsets a planar wire by distance in the plane with the given normal, closing gap corners per closure. |
+
+### workAxes
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.workAxes.create{…}` | `kind string`, `origin []float64`, `direction []float64`, `refs []string` | Create a work axis (line: a grounded axis from origin+direction; two-points; plane-intersection); see the args schema. Returns its ref (e.g. "axis/1") to use as a revolve/sweep axis or a datum input. Pair with capture_viewport to SEE the datum axis. |
+| `oblikovati.workAxes.list{…}` | — | List the work axes of the active part or assembly (origin + user). Each axis reports its kind and current geometry: its ref, origin point and unit direction (database units, cm), whether it is an origin axis, and its health. |
 
 ### workPlanes
 
