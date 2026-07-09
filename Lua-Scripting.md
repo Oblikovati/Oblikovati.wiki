@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 602 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 603 methods across 89 groups.
 
 ### addins
 
@@ -1212,9 +1212,10 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64`, `visible *bool`, `construction bool` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
+| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64`, `visible *bool`, `construction bool`, `proximity []float64`, `quadrant []float64` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
+| `oblikovati.workPlanes.flipNormal{…}` | `index int` | Reverse a user work plane's normal by its index (from list_work_planes) — the standard fix for a datum whose normal points the wrong way (it flips the extrude direction / sketch orientation built on it). The plane stays put; only its normal reverses, and the flip persists. |
 | `oblikovati.workPlanes.list{…}` | — | List the work planes of the active part or assembly (origin + user). Each user plane reports its kind plus the inputs redefine_work_plane accepts: its scalars (offset/angle: index, label, unit, value) and its reference slots (index, label, kind: plane|axis|point|face). |
-| `oblikovati.workPlanes.redefine{…}` | `index int`, `scalars []ScalarEdit`, `repick []SlotRepick` | Edit a placed user work plane in place by its index (from list_work_planes): set scalars (e.g. an offset distance or line-plane angle: scalars:[{index,value:"50 mm"}]) and/or re-point reference slots at new geometry (repick:[{slot,ref:"origin/plane/xz"}]). Returns the plane's refreshed geometry; capture_viewport shows it move. |
+| `oblikovati.workPlanes.redefine{…}` | `index int`, `scalars []ScalarEdit`, `repick []SlotRepick`, `autoResize *bool`, `grounded *bool`, `size [][]float64` | Edit a placed user work plane in place by its index (from list_work_planes): set scalars (e.g. an offset distance or line-plane angle: scalars:[{index,value:"50 mm"}]) and/or re-point reference slots at new geometry (repick:[{slot,ref:"origin/plane/xz"}]). Returns the plane's refreshed geometry; capture_viewport shows it move. |
 
 ### workPoints
 
