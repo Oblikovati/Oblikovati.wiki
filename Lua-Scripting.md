@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 601 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 602 methods across 89 groups.
 
 ### addins
 
@@ -1198,20 +1198,21 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workAxes.create{…}` | `kind string`, `origin []float64`, `direction []float64`, `refs []string` | Create a work axis (line: a grounded axis from origin+direction; two-points; plane-intersection); see the args schema. Returns its ref (e.g. "axis/1") to use as a revolve/sweep axis or a datum input. Pair with capture_viewport to SEE the datum axis. |
+| `oblikovati.workAxes.create{…}` | `kind string`, `origin []float64`, `direction []float64`, `refs []string`, `construction bool` | Create a work axis (line: a grounded axis from origin+direction; two-points; plane-intersection); see the args schema. Returns its ref (e.g. "axis/1") to use as a revolve/sweep axis or a datum input. Pair with capture_viewport to SEE the datum axis. |
 | `oblikovati.workAxes.list{…}` | — | List the work axes of the active part or assembly (origin + user). Each axis reports its kind and current geometry: its ref, origin point and unit direction (database units, cm), whether it is an origin axis, and its health. |
 
 ### workFeatures
 
 | Call | Arguments | Description |
 | --- | --- | --- |
+| `oblikovati.workFeatures.delete{…}` | `ref string`, `retainDependents bool` | Delete a user datum work plane, axis, or point by its ref (e.g. "plane/3", "axis/1", "point/2"). retainDependents=false (default) also deletes any work feature built on it; true leaves those dependents in place (they go unhealthy). Origin datums cannot be deleted. Returns the refs removed. |
 | `oblikovati.workFeatures.setVisible{…}` | `ref string`, `visible bool` | Show or hide a datum work plane, axis, or point by its ref (e.g. "plane/1", "axis/0", "point/2", or an origin ref like "origin/plane/xy"). |
 
 ### workPlanes
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64`, `visible *bool` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
+| `oblikovati.workPlanes.create{…}` | `kind string`, `refs []string`, `offset string`, `angle string`, `origin []float64`, `xaxis []float64`, `yaxis []float64`, `visible *bool`, `construction bool` | Create a user work plane (offset, three-point, two-plane, tangent, …); see the args schema. Pair with capture_viewport to SEE the datum plane (drawn as a translucent square). |
 | `oblikovati.workPlanes.list{…}` | — | List the work planes of the active part or assembly (origin + user). Each user plane reports its kind plus the inputs redefine_work_plane accepts: its scalars (offset/angle: index, label, unit, value) and its reference slots (index, label, kind: plane|axis|point|face). |
 | `oblikovati.workPlanes.redefine{…}` | `index int`, `scalars []ScalarEdit`, `repick []SlotRepick` | Edit a placed user work plane in place by its index (from list_work_planes): set scalars (e.g. an offset distance or line-plane angle: scalars:[{index,value:"50 mm"}]) and/or re-point reference slots at new geometry (repick:[{slot,ref:"origin/plane/xz"}]). Returns the plane's refreshed geometry; capture_viewport shows it move. |
 
@@ -1219,7 +1220,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workPoints.create{…}` | `at []float64`, `kind string`, `refs []string` | Create a datum work point. kind "position" (default): fixed at at:[x,y,z] (model units). kind "plane-axis-intersection": refs:[plane, axis] — the point where the axis pierces the plane. Returns its ref (e.g. "point/1") to use as a point input — three points make a three-points work plane, or re-point such a plane's slot via redefine_work_plane. |
+| `oblikovati.workPoints.create{…}` | `at []float64`, `kind string`, `refs []string`, `construction bool` | Create a datum work point. kind "position" (default): fixed at at:[x,y,z] (model units). kind "plane-axis-intersection": refs:[plane, axis] — the point where the axis pierces the plane. Returns its ref (e.g. "point/1") to use as a point input — three points make a three-points work plane, or re-point such a plane's slot via redefine_work_plane. |
 | `oblikovati.workPoints.list{…}` | — | List the work points of the active part or assembly (origin + user). Each point reports its ref, position [x,y,z] (database units, cm), kind, whether it is the origin centre, its visibility, and health. |
 
 ### workSurfaces
