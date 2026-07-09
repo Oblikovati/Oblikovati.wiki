@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 597 methods across 88 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 598 methods across 88 groups.
 
 ### addins
 
@@ -867,7 +867,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.parameters.add{…}` | `name string`, `expression string` | Add a user parameter, e.g. name="height" expression="3 cm". |
+| `oblikovati.parameters.add{…}` | `name string`, `expression string`, `valueType string`, `kind string` | Add a parameter: numeric (default), text, or boolean; user (default) or model kind. |
 | `oblikovati.parameters.delete{…}` | `name string` | Removes a parameter by name. |
 | `oblikovati.parameters.dependents{…}` | `name string` | Returns the names of the parameters whose expressions read this one. |
 | `oblikovati.parameters.derivedTables.add{…}` | `sourceDocument string`, `linked []string` | Links parameters from another document into this one, returning the created table. |
@@ -887,7 +887,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.parameters.groups.setDisplayName{…}` | `internalName string`, `displayName string` | Edits a group's display name (the internal name can never change) and returns the updated group. |
 | `oblikovati.parameters.import{…}` | `xml string` | Applies a parameter-set XML document: new names are created, known names updated. |
 | `oblikovati.parameters.list{…}` | — | List the active document's parameters (expression + evaluated value). |
-| `oblikovati.parameters.set{…}` | `name string`, `expression string` | Change a parameter's expression and recompute the model. |
+| `oblikovati.parameters.rename{…}` | `name string`, `newName string` | Rename a parameter, rewriting expressions that reference it. |
+| `oblikovati.parameters.set{…}` | `name string`, `expression string`, `valueType string`, `kind string` | Change a parameter's expression and recompute the model. |
 | `oblikovati.parameters.setAllModelValueType{…}` | `modelValueType string` | Drives every toleranced parameter's model-value selection to one bound (nominal/lower/upper/median) in a single undo step, for limit-stack studies. |
 | `oblikovati.parameters.setExpressionList{…}` | `name string`, `expressions []string`, `allowCustomValues bool`, `customOrder bool` | Replaces the parameter's multi-value choices (empty expressions clear the list) and returns the updated detail. |
 | `oblikovati.parameters.setSettings{…}` | `linearStandardTolerance *string`, `angularStandardTolerance *string`, `useStandardTolerances *bool`, `exportStandardTolerances *bool`, `linearDimensionPrecision *int`, `angularDimensionPrecision *int`, `dimensionDisplayType *string`, `displayParameterAsExpression *bool` | Applies the non-nil settings mutations and returns the updated settings. |
