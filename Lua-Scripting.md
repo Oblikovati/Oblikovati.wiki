@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 598 methods across 88 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 599 methods across 88 groups.
 
 ### addins
 
@@ -868,6 +868,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.parameters.add{…}` | `name string`, `expression string`, `valueType string`, `kind string` | Add a parameter: numeric (default), text, or boolean; user (default) or model kind. |
+| `oblikovati.parameters.convert{…}` | `name string`, `targetKind string` | Convert a parameter's kind (user/model/reference), preserving its name, expression and dependents. Converting to "reference" makes it read-only. A built-in/auto or derived parameter cannot be converted. |
 | `oblikovati.parameters.delete{…}` | `name string` | Removes a parameter by name. |
 | `oblikovati.parameters.dependents{…}` | `name string` | Returns the names of the parameters whose expressions read this one. |
 | `oblikovati.parameters.derivedTables.add{…}` | `sourceDocument string`, `linked []string` | Links parameters from another document into this one, returning the created table. |
