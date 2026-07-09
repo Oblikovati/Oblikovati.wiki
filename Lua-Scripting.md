@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 599 methods across 88 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 601 methods across 89 groups.
 
 ### addins
 
@@ -1201,6 +1201,12 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.workAxes.create{…}` | `kind string`, `origin []float64`, `direction []float64`, `refs []string` | Create a work axis (line: a grounded axis from origin+direction; two-points; plane-intersection); see the args schema. Returns its ref (e.g. "axis/1") to use as a revolve/sweep axis or a datum input. Pair with capture_viewport to SEE the datum axis. |
 | `oblikovati.workAxes.list{…}` | — | List the work axes of the active part or assembly (origin + user). Each axis reports its kind and current geometry: its ref, origin point and unit direction (database units, cm), whether it is an origin axis, and its health. |
 
+### workFeatures
+
+| Call | Arguments | Description |
+| --- | --- | --- |
+| `oblikovati.workFeatures.setVisible{…}` | `ref string`, `visible bool` | Show or hide a datum work plane, axis, or point by its ref (e.g. "plane/1", "axis/0", "point/2", or an origin ref like "origin/plane/xy"). |
+
 ### workPlanes
 
 | Call | Arguments | Description |
@@ -1214,6 +1220,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.workPoints.create{…}` | `at []float64`, `kind string`, `refs []string` | Create a datum work point. kind "position" (default): fixed at at:[x,y,z] (model units). kind "plane-axis-intersection": refs:[plane, axis] — the point where the axis pierces the plane. Returns its ref (e.g. "point/1") to use as a point input — three points make a three-points work plane, or re-point such a plane's slot via redefine_work_plane. |
+| `oblikovati.workPoints.list{…}` | — | List the work points of the active part or assembly (origin + user). Each point reports its ref, position [x,y,z] (database units, cm), kind, whether it is the origin centre, its visibility, and health. |
 
 ### workSurfaces
 
