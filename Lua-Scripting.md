@@ -1212,7 +1212,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.workPoints.create{…}` | `at []float64` | Create a datum work point fixed at a position (at:[x,y,z], model units). Returns its ref (e.g. "point/1") to use as a point input — three points make a three-points work plane, or re-point such a plane's slot via redefine_work_plane. |
+| `oblikovati.workPoints.create{…}` | `at []float64`, `kind string`, `refs []string` | Create a datum work point. kind "position" (default): fixed at at:[x,y,z] (model units). kind "plane-axis-intersection": refs:[plane, axis] — the point where the axis pierces the plane. Returns its ref (e.g. "point/1") to use as a point input — three points make a three-points work plane, or re-point such a plane's slot via redefine_work_plane. |
 
 ### workSurfaces
 
