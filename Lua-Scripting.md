@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 605 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 607 methods across 89 groups.
 
 ### addins
 
@@ -970,10 +970,10 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.sketch.addBlockInstance{…}` | `sketchIndex int`, `definition string`, `position []float64`, `rotationAngle string`, `scale float64` | Places an instance of a block definition in a sketch. |
-| `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | _(no summary)_ |
 | `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | Add a geometric constraint: {sketchIndex, kind, entities:[ids…]}. kind is coincident|horizontal|vertical|parallel|perpendicular|collinear|concentric|tangent|equalLength|equalRadius|pointOnLine|midpoint|pointOnCircle|fix|ground|symmetric|smooth. Entity arity depends on the kind. |
-| `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | _(no summary)_ |
+| `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | _(no summary)_ |
 | `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | Add a dimensional constraint: {sketchIndex, kind, entities:[ids…], expression}. kind is distance|radius|diameter|angle|arcLength|offset; expression carries units, e.g. "40 mm". |
+| `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | _(no summary)_ |
 | `oblikovati.sketch.addEntity{…}` | `sketchIndex int`, `kind string`, `variant string`, `points [][]float64`, `pointExprs [][]string`, `radius string`, `ccw bool`, `construction bool`, `centerline bool`, `axis []float64`, `majorRadius string`, `minorRadius string`, `startAngle string`, `endAngle string`, `closed bool`, `fitMethod string`, `sides int`, `width string`, `entityRefs []uint64`, `distance2 string`, `xExpr string`, `yExpr string`, `t0 float64`, `t1 float64` | Add a 2D primitive to a sketch: {sketchIndex, kind, points:[[x,y],…]} with kind one of line|circle|arc|rectangle|slot|polygon|polyline|ellipse|spline|point. Optional variant (e.g. "threePoint","centerPoint"), radius (unit expr), ccw, construction. For kind "polyline" pass points:[[x,y],…] and optional closed:true (an arbitrary outline; closed ⇒ one closed profile). Coordinates are cm in sketch space. |
 | `oblikovati.sketch.addFillRegion{…}` | `sketchIndex int`, `seed []float64`, `style string` | Add a fill/hatch region to a sketch, seeded at a point [x,y] inside a closed loop. |
 | `oblikovati.sketch.addImage{…}` | `sketchIndex int`, `ref string`, `anchor []float64`, `width string`, `height string`, `rotation string`, `opacity float64` | Place a raster image into a sketch (reference, anchor, size, rotation, opacity). |
@@ -1008,6 +1008,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.offset{…}` | `sketchIndex int`, `entity uint64`, `entities []uint64`, `profileIndex *int`, `arcSegments int`, `distance string` | Offset a sketch curve (entity id), a line chain (entities), or a whole closed region (profileIndex) by a distance expression — region offset is OpenSCAD offset(r): +grows/−shrinks with rounded convex corners. |
 | `oblikovati.sketch.profiles{…}` | `sketchIndex int` | Enumerate a sketch's closed profiles (index, area, closed, hole count) — the profileIndex an extrude/revolve consumes. |
 | `oblikovati.sketch.project{…}` | `sketchIndex int`, `refs []string`, `mode string` | Project part edges/vertices/faces (by reference key) onto a sketch as reference geometry: {sketchIndex, refs:[…], mode}. |
+| `oblikovati.sketch.projectCutEdges{…}` | `sketchIndex int` | Project the section curves where the sketch plane cuts the solid onto the sketch as associative reference geometry: {sketchIndex}. |
+| `oblikovati.sketch.projectSilhouette{…}` | `sketchIndex int`, `faceRef string`, `proximityPoint []float64`, `includeBoundary bool` | Project a face's silhouette (by reference key) onto the sketch plane as associative reference geometry: {sketchIndex, faceRef, proximityPoint:[x,y,z], includeBoundary}. |
 | `oblikovati.sketch.rectangle{…}` | `sketchIndex int`, `width string`, `height string` | Add a closed rectangle to a sketch (width, height as unit expressions, e.g. "40 mm"), forming a profile to extrude. |
 | `oblikovati.sketch.referenceKey{…}` | `sketchIndex int` | Get a sketch's persistent reference key — a document-scoped UUID stable across save/load, for durable references. |
 | `oblikovati.sketch.regionProperties{…}` | `sketchIndex int`, `profileIndex int`, `accuracy string` | Computes the full section property set (area, perimeter, centroid, moments of inertia, principal axes) of a closed profile at the given accuracy (M06-F08, Oblikovati/Oblikovati#623). |
