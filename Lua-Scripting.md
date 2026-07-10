@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 603 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 604 methods across 89 groups.
 
 ### addins
 
@@ -970,7 +970,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.sketch.addBlockInstance{…}` | `sketchIndex int`, `definition string`, `position []float64`, `rotationAngle string`, `scale float64` | Places an instance of a block definition in a sketch. |
-| `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string` | Add a geometric constraint: {sketchIndex, kind, entities:[ids…]}. kind is coincident|horizontal|vertical|parallel|perpendicular|collinear|concentric|tangent|equalLength|equalRadius|pointOnLine|midpoint|pointOnCircle|fix|ground|symmetric|smooth. Entity arity depends on the kind. |
+| `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | _(no summary)_ |
+| `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | Add a geometric constraint: {sketchIndex, kind, entities:[ids…]}. kind is coincident|horizontal|vertical|parallel|perpendicular|collinear|concentric|tangent|equalLength|equalRadius|pointOnLine|midpoint|pointOnCircle|fix|ground|symmetric|smooth. Entity arity depends on the kind. |
 | `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string` | Add a dimensional constraint: {sketchIndex, kind, entities:[ids…], expression}. kind is distance|radius|diameter|angle|arcLength|offset; expression carries units, e.g. "40 mm". |
 | `oblikovati.sketch.addEntity{…}` | `sketchIndex int`, `kind string`, `variant string`, `points [][]float64`, `pointExprs [][]string`, `radius string`, `ccw bool`, `construction bool`, `centerline bool`, `axis []float64`, `majorRadius string`, `minorRadius string`, `startAngle string`, `endAngle string`, `closed bool`, `fitMethod string`, `sides int`, `width string`, `entityRefs []uint64`, `distance2 string`, `xExpr string`, `yExpr string`, `t0 float64`, `t1 float64` | Add a 2D primitive to a sketch: {sketchIndex, kind, points:[[x,y],…]} with kind one of line|circle|arc|rectangle|slot|polygon|polyline|ellipse|spline|point. Optional variant (e.g. "threePoint","centerPoint"), radius (unit expr), ccw, construction. For kind "polyline" pass points:[[x,y],…] and optional closed:true (an arbitrary outline; closed ⇒ one closed profile). Coordinates are cm in sketch space. |
 | `oblikovati.sketch.addFillRegion{…}` | `sketchIndex int`, `seed []float64`, `style string` | Add a fill/hatch region to a sketch, seeded at a point [x,y] inside a closed loop. |
