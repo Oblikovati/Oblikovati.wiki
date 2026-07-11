@@ -894,7 +894,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.parameters.setExpressionList{…}` | `name string`, `expressions []string`, `allowCustomValues bool`, `customOrder bool` | Replaces the parameter's multi-value choices (empty expressions clear the list) and returns the updated detail. |
 | `oblikovati.parameters.setSettings{…}` | `linearStandardTolerance *string`, `angularStandardTolerance *string`, `useStandardTolerances *bool`, `exportStandardTolerances *bool`, `linearDimensionPrecision *int`, `angularDimensionPrecision *int`, `dimensionDisplayType *string`, `displayParameterAsExpression *bool` | Applies the non-nil settings mutations and returns the updated settings. |
 | `oblikovati.parameters.setTolerance{…}` | `name string`, `mode string`, `upper string`, `lower string` | Sets the parameter's engineering tolerance (see wire.ParameterToleranceArgs for the modes) and returns the updated detail. |
-| `oblikovati.parameters.update{…}` | `name string`, `comment *string`, `isKey *bool`, `visible *bool`, `precision *int`, `displayFormat *string`, `exposedAsProperty *bool`, `modelValueType *string`, `customPropertyFormat *CustomPropertyFormatInfo` | Applies the non-nil presentation/exposure mutations and returns the updated detail. |
+| `oblikovati.parameters.update{…}` | `name string`, `comment *string`, `isKey *bool`, `visible *bool`, `precision *int`, `displayFormat *string`, `exposedAsProperty *bool`, `modelValueType *string`, `disabledActionTypes *[]string`, `customPropertyFormat *CustomPropertyFormatInfo` | Applies the non-nil presentation/exposure mutations and returns the updated detail. |
 
 ### pointClouds
 
