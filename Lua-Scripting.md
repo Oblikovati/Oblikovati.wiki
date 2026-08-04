@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 607 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 615 methods across 89 groups.
 
 ### addins
 
@@ -218,6 +218,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | Call | Arguments | Description |
 | --- | --- | --- |
 | `oblikovati.application.apiVersion{…}` | — | Returns the semantic version (version string + major) of the Oblikovati API contract the running host implements. |
+| `oblikovati.application.getHudOptions{…}` | — | Reads the in-canvas sketch input configuration (pointer input, dimension input, and whether typed values become dimensions). |
+| `oblikovati.application.setHudOptions{…}` | `enabled bool`, `pointerInputEnabled bool`, `pointerInputInCartesianCoordinates bool`, `dimensionInputEnabled bool`, `dimensionInputInCartesianCoordinates bool`, `createDimensionsOnValueInput bool` | Replaces the in-canvas sketch input configuration (pointer input, dimension input, and whether typed values become dimensions). |
 
 ### assembly
 
@@ -972,8 +974,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.addBlockInstance{…}` | `sketchIndex int`, `definition string`, `position []float64`, `rotationAngle string`, `scale float64` | Places an instance of a block definition in a sketch. |
 | `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | Add a geometric constraint: {sketchIndex, kind, entities:[ids…]}. kind is coincident|horizontal|vertical|parallel|perpendicular|collinear|concentric|tangent|equalLength|equalRadius|pointOnLine|midpoint|pointOnCircle|fix|ground|symmetric|smooth. Entity arity depends on the kind. |
 | `oblikovati.sketch.addConstraint{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `clientId string`, `name string`, `useEllipseMajorAxis *bool`, `useEllipseOneMajorAxis *bool`, `useEllipseTwoMajorAxis *bool` | _(no summary)_ |
-| `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | Add a dimensional constraint: {sketchIndex, kind, entities:[ids…], expression}. kind is distance|radius|diameter|angle|arcLength|offset; expression carries units, e.g. "40 mm". |
 | `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | _(no summary)_ |
+| `oblikovati.sketch.addDimension{…}` | `sketchIndex int`, `kind string`, `entities []uint64`, `expression string`, `farSide bool`, `orientation string`, `driven bool`, `textPoint []float64`, `linearDiameter bool` | Add a dimensional constraint: {sketchIndex, kind, entities:[ids…], expression}. kind is distance|radius|diameter|angle|arcLength|offset; expression carries units, e.g. "40 mm". |
 | `oblikovati.sketch.addEntity{…}` | `sketchIndex int`, `kind string`, `variant string`, `points [][]float64`, `pointExprs [][]string`, `radius string`, `ccw bool`, `construction bool`, `centerline bool`, `axis []float64`, `majorRadius string`, `minorRadius string`, `startAngle string`, `endAngle string`, `closed bool`, `fitMethod string`, `sides int`, `width string`, `entityRefs []uint64`, `distance2 string`, `xExpr string`, `yExpr string`, `t0 float64`, `t1 float64` | Add a 2D primitive to a sketch: {sketchIndex, kind, points:[[x,y],…]} with kind one of line|circle|arc|rectangle|slot|polygon|polyline|ellipse|spline|point. Optional variant (e.g. "threePoint","centerPoint"), radius (unit expr), ccw, construction. For kind "polyline" pass points:[[x,y],…] and optional closed:true (an arbitrary outline; closed ⇒ one closed profile). Coordinates are cm in sketch space. |
 | `oblikovati.sketch.addFillRegion{…}` | `sketchIndex int`, `seed []float64`, `style string` | Add a fill/hatch region to a sketch, seeded at a point [x,y] inside a closed loop. |
 | `oblikovati.sketch.addImage{…}` | `sketchIndex int`, `ref string`, `anchor []float64`, `width string`, `height string`, `rotation string`, `opacity float64` | Place a raster image into a sketch (reference, anchor, size, rotation, opacity). |
@@ -992,6 +994,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.create{…}` | `plane string`, `workPlaneIndex *int`, `orientation *SketchOrientation` | Create a sketch and return its sketchIndex. Default is an origin plane (plane: XY|XZ|YZ, default XY); set workPlaneIndex to sketch on a user work plane instead — the way to sketch on a plane built on a feature-created face (see create_work_plane + get_reference_keys) so later features reference earlier geometry. |
 | `oblikovati.sketch.delete{…}` | `sketchIndex int` | Delete a sketch by sketchIndex. |
 | `oblikovati.sketch.deleteConstraint{…}` | `sketchIndex int`, `constraintIndex int` | Delete a geometric constraint by its index (see list_sketch_constraints). |
+| `oblikovati.sketch.deleteDimension{…}` | `sketchIndex int`, `dimensionIndex int` | Remove a sketch dimension, freeing the degree of freedom it held. |
 | `oblikovati.sketch.dependents{…}` | `sketchIndex int` | List the features that consume a sketch — what a delete/edit would affect. |
 | `oblikovati.sketch.dimensions{…}` | `sketchIndex int` | Enumerate a sketch's dimensional constraints (index, kind, backing parameter, expression, value, driven flag). |
 | `oblikovati.sketch.driveDimension{…}` | `sketchIndex int`, `dimensionIndex int`, `expression string`, `setDriven bool`, `driven bool`, `setLimits bool`, `min float64`, `max float64` | Change a dimension's expression (and optionally its driven flag / animation limits) and recompute. |
@@ -1001,9 +1004,12 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.exitEdit{…}` | `sketchIndex int` | Leave the sketch environment and update the part. |
 | `oblikovati.sketch.get{…}` | `sketchIndex int` | Get one 2D sketch's properties by sketchIndex (name, plane, visibility, entity count, DOF). |
 | `oblikovati.sketch.getCustomLineType{…}` | `sketchIndex int` | Returns the sketch's loaded custom line-type definition, if any. |
+| `oblikovati.sketch.getEntityFormat{…}` | `entityId uint64` | Reads one sketch entity's line type, colour and stroke width overrides. |
+| `oblikovati.sketch.getFormatModes{…}` | — | Reads the Format panel's armed creation modes (construction, centerline, centre point, driven dimension, show format). |
 | `oblikovati.sketch.getInferenceOptions{…}` | — | Reads the current sketch inference configuration. |
 | `oblikovati.sketch.getText{…}` | `sketchIndex int`, `entityId uint64` | Reads back a sketch text entity's style. |
 | `oblikovati.sketch.list{…}` | — | List the active part's 2D sketches (index, name, plane, entity count, remaining DOF). |
+| `oblikovati.sketch.moveDimension{…}` | `sketchIndex int`, `dimensionIndex int`, `textPoint []float64` | Move a sketch dimension's annotation text to a sketch-plane point, without moving geometry. |
 | `oblikovati.sketch.offset{…}` | `sketchIndex int`, `entity uint64`, `entities []uint64`, `profileIndex *int`, `arcSegments int`, `distance string` | Offset a sketch curve (entity id), a line chain (entities), or a whole closed region (profileIndex) by a distance expression — region offset is OpenSCAD offset(r): +grows/−shrinks with rounded convex corners. |
 | `oblikovati.sketch.offset{…}` | `sketchIndex int`, `entity uint64`, `entities []uint64`, `profileIndex *int`, `arcSegments int`, `distance string` | Offset a sketch curve (entity id), a line chain (entities), or a whole closed region (profileIndex) by a distance expression — region offset is OpenSCAD offset(r): +grows/−shrinks with rounded convex corners. |
 | `oblikovati.sketch.profiles{…}` | `sketchIndex int` | Enumerate a sketch's closed profiles (index, area, closed, hole count) — the profileIndex an extrude/revolve consumes. |
@@ -1015,6 +1021,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.sketch.regionProperties{…}` | `sketchIndex int`, `profileIndex int`, `accuracy string` | Computes the full section property set (area, perimeter, centroid, moments of inertia, principal axes) of a closed profile at the given accuracy (M06-F08, Oblikovati/Oblikovati#623). |
 | `oblikovati.sketch.resolveReference{…}` | `referenceKey string` | Rebind a stored persistent sketch/entity reference key to its current sketch index and entity id. |
 | `oblikovati.sketch.setCustomLineType{…}` | `sketchIndex int`, `fullFileName string`, `lineTypeName string`, `replaceExisting bool` | Loads a named line-type definition from an industry-standard .lin file onto the sketch and switches its lineType override to "custom". |
+| `oblikovati.sketch.setEntityFormat{…}` | `entityId uint64`, `format types.SketchEntityFormat` | Sets one sketch entity's line type, colour and stroke width overrides. |
+| `oblikovati.sketch.setFormatModes{…}` | `modes types.SketchFormatModes` | Replaces the Format panel's armed creation modes. |
 | `oblikovati.sketch.setInferenceOptions{…}` | `inferEnabled bool`, `constrainEnabled bool`, `priority string` | Configures sketch inference: whether point snapping and constraint auto-application run, and which constraint family wins when two could apply (M06-F10, Oblikovati/Oblikovati#625). |
 | `oblikovati.sketch.setProperty{…}` | `sketchIndex int`, `property string`, `value string` | Set a sketch property by name (e.g. property="name"|"visible"|"color"|"lineType"|"lineWeight"). |
 | `oblikovati.sketch.setSplineHandle{…}` | `sketchIndex int`, `spline uint64`, `fitPointIndex int`, `active bool`, `tangent []float64`, `weight float64` | Activates, edits, or deactivates the tangency handle on one fit point of a 2D interpolation spline (M06-F11, Oblikovati/Oblikovati#626). |
@@ -1153,7 +1161,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.view.getDisplayMode{…}` | — | Read the viewport's current display mode (visual style: shaded, wireframe, …). |
 | `oblikovati.view.getShadows{…}` | — | Read the viewport's shadow settings (ground/object shadows, direction, softness). |
 | `oblikovati.view.listDisplayModes{…}` | — | List the available viewport display modes (the values set_display_mode accepts). |
-| `oblikovati.view.setCamera{…}` | `document uint64`, `eye types.Point`, `target types.Point`, `up types.Vector`, `fov float64` | Move a document's active-view camera to a look-at frame (eye, target, up in model units; fov radians); document 0 = active. Returns the resulting camera. |
+| `oblikovati.view.setCamera{…}` | `document uint64`, `eye types.Point`, `target types.Point`, `up types.Vector`, `fov float64`, `projection types.ProjectionTypeEnum` | Move a document's active-view camera to a look-at frame (eye, target, up in model units; fov radians); document 0 = active. Returns the resulting camera. |
 | `oblikovati.view.setDisplayMode{…}` | `mode types.DisplayModeEnum` | Set the viewport's display mode (visual style) by id; see list_display_modes. |
 | `oblikovati.view.setOrientation{…}` | `document uint64`, `orientation types.ViewOrientationTypeEnum`, `fit bool` | Jump the active view to a standard orientation (front/top/iso…) by id; set fit to frame the model. Returns the resulting camera. |
 | `oblikovati.view.setShadows{…}` | `groundShadow types.GroundShadowEnum`, `objectShadows bool`, `ambientShadows bool`, `density float64`, `softness float64` | Apply the viewport's shadow settings and return the resulting settings. |
