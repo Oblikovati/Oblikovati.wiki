@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 615 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 617 methods across 89 groups.
 
 ### addins
 
@@ -1172,6 +1172,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.viewport.capture{…}` | `path string` | Capture the live 3D viewport framebuffer and return it as an IMAGE so you can SEE exactly what the renderer drew — import results, shading, Normal-Debug (green=outward, red=back-facing). Optional path writes the PNG to a host file; otherwise a temp file is used. |
 | `oblikovati.viewport.captureWindow{…}` | `path string` | Capture the WHOLE application window — the ribbon, browser, any open dialog, and the 3D viewport, exactly as the user sees it — and return it as an IMAGE. Use this to SEE UI state (e.g. whether a dialog is open, what a panel shows); use capture_viewport for the 3D render alone. Optional path writes the PNG to a host file; otherwise a temp file is used. |
+| `oblikovati.viewport.click{…}` | `x float64`, `y float64`, `point *types.Point`, `button string`, `shift bool`, `ctrl bool`, `alt bool` | Click in the 3D viewport like a user, driving the ACTIVE command (start it first with execute_command) or making a selection. Give point [x,y,z] in model space (easiest — the host projects it) or x/y in viewport pixels. Returns the pixel clicked and the command still running ("" once it finished). Use this to exercise interactive behaviour — constraint inference, previews, multi-click chains — that creating geometry directly cannot reach. |
+| `oblikovati.viewport.key{…}` | `key string`, `shift bool`, `ctrl bool`, `alt bool` | Press a key in the viewport, delivered to the ACTIVE command. "Escape" or "Enter" finishes a variable-length command (a continuous line chain, a spline), keeping what it drew; "Delete" removes the selection. Returns the command still running ("" once the key ended it). |
 | `oblikovati.viewport.setMeshColors{…}` | `on bool`, `perTriangle bool` | Turn the mesh-debug-colors render on/off: every B-rep face — or every TRIANGLE when perTriangle:true — is painted a distinct color, so capture_viewport lets you map a region back to a face/triangle index in the mesh data. |
 | `oblikovati.viewport.setNormalDebug{…}` | `on bool` | Turn the viewport's normal-debug render on/off: shaded triangles draw front-facing GREEN and back-facing RED, so capture_viewport reveals winding / flipped-normal defects. |
 
