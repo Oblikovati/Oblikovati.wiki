@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 644 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 649 methods across 89 groups.
 
 ### addins
 
@@ -240,7 +240,12 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.assembly.occurrences{…}` | — | Read the active assembly's occurrence tree: each placed component with its id, name, 4×4 placement transform, state flags (suppressed/grounded/adaptive/substitute), and nested children. The ids address the other assembly tools. |
 | `oblikovati.assembly.optionsGet{…}` | — | Read the active assembly's editing options. |
 | `oblikovati.assembly.optionsSet{…}` | `options AssemblyOptions` | Set the active assembly's editing options (placeAndGroundFirstComponentAtOrigin, deferUpdate, sectionAllParts, onlyActiveComponentIsOpaque, default LOD/design view, …). |
-| `oblikovati.assembly.patternCreate{…}` | `seed uint64`, `kind string`, `origin []float64`, `axis []float64`, `angle float64`, `count int`, `direction1 []float64`, `spacing1 float64`, `count1 int`, `direction2 []float64`, `spacing2 float64`, `count2 int` | Replicates the seed occurrence across an arrangement, e.g. |
+| `oblikovati.assembly.patternCreate{…}` | `seed uint64`, `kind string`, `origin []float64`, `axis []float64`, `angle float64`, `count int`, `direction1 []float64`, `spacing1 float64`, `count1 int`, `direction2 []float64`, `spacing2 float64`, `count2 int` | Replicates the seed occurrence across an arrangement into a persistent, editable pattern, e.g. |
+| `oblikovati.assembly.patternDelete{…}` | `pattern uint64` | Deletes a whole pattern by id, removing the occurrences it generated (the seed stays), e.g. |
+| `oblikovati.assembly.patternElementReposition{…}` | `pattern uint64`, `element int`, `transform types.Matrix` | Moves one element (by index) of a pattern to an explicit placement, off the regular grid, e.g. |
+| `oblikovati.assembly.patternElementSetSuppressed{…}` | `pattern uint64`, `element int`, `suppressed bool` | Suppresses or unsuppresses one element (by index) of a pattern, e.g. |
+| `oblikovati.assembly.patternList{…}` | — | Returns every persistent occurrence pattern in the active assembly. |
+| `oblikovati.assembly.patternSetSuppressed{…}` | `pattern uint64`, `suppressed bool` | Suppresses or unsuppresses a whole pattern by id, moving every element together, e.g. |
 | `oblikovati.assembly.place{…}` | `document uint64`, `name string`, `transform types.Matrix` | Place an open document (document: the id from list_documents — an open part or assembly) as a component in the active assembly, under name, at a row-major 4×4 transform (16 cells in assembly space; the identity [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1] drops it at the origin). Returns the new occurrence. |
 | `oblikovati.assembly.placeByDefinition{…}` | `source uint64`, `name string`, `transform types.Matrix` | Place another instance of the component an existing occurrence (source: its id) already instances, under name at a 16-cell row-major transform — reuses the shared component definition without re-resolving a document. |
 | `oblikovati.assembly.placeByDefinitionBatch{…}` | `source uint64`, `placements []BatchPlacement` | Place MANY instances of the component an existing occurrence (source: its id) already instances, in one call — placements is a list of {name, transform (16-cell row-major)}. Far faster than place_component_copy per copy for a large assembly (one recompute, not one per placement). Returns the new occurrences in order. |
