@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 649 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 650 methods across 89 groups.
 
 ### addins
 
@@ -208,10 +208,10 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.appearances.create{…}` | `baseId string`, `name string` | Duplicate an existing appearance into a new editable one under a name. |
-| `oblikovati.appearances.get{…}` | `id string` | Get one appearance by id. |
-| `oblikovati.appearances.list{…}` | — | List the document's appearances (visual styles). |
-| `oblikovati.appearances.update{…}` | `id string`, `displayName string`, `source string`, `albedo string`, `metallic float32`, `roughness float32`, `emissive string`, `opacity float32` | Update an appearance's editable fields (identified by its id). |
+| `oblikovati.appearances.create{…}` | `baseId string`, `name string` | Duplicate an existing OpenPBR Surface appearance into a new editable one. |
+| `oblikovati.appearances.get{…}` | `id string` | Get one OpenPBR Surface appearance by id. |
+| `oblikovati.appearances.list{…}` | — | List the document's OpenPBR Surface appearances. |
+| `oblikovati.appearances.update{…}` | `id string`, `displayName string`, `base types.OpenPBRBase`, `specular types.OpenPBRSpecular`, `transmission types.OpenPBRTransmission`, `subsurface types.OpenPBRSubsurface`, `coat types.OpenPBRCoat`, `fuzz types.OpenPBRFuzz`, `thinFilm types.OpenPBRThinFilm`, `emission types.OpenPBREmission`, `geometry types.OpenPBRGeometry` | Update an OpenPBR Surface appearance's groups (identified by its id). |
 
 ### application
 
@@ -861,7 +861,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.model.assignAppearance{…}` | `scope string`, `key string`, `appearanceId string` | Assign an appearance to the active part (or a selected body). |
+| `oblikovati.model.assignAppearance{…}` | `scope string`, `key string`, `appearanceId string` | Assign an OpenPBR Surface appearance to the active part (or a selected body). |
 | `oblikovati.model.assignMaterial{…}` | `bodyKey string`, `materialId string` | Assign a material to the active part (or a selected body). |
 | `oblikovati.model.clearSelection{…}` | — | Clear the current selection. |
 | `oblikovati.model.deselect{…}` | `refs []string` | Remove model entities (by reference string) from the current selection. |
@@ -1206,6 +1206,7 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.viewport.captureWindow{…}` | `path string` | Capture the WHOLE application window — the ribbon, browser, any open dialog, and the 3D viewport, exactly as the user sees it — and return it as an IMAGE. Use this to SEE UI state (e.g. whether a dialog is open, what a panel shows); use capture_viewport for the 3D render alone. Optional path writes the PNG to a host file; otherwise a temp file is used. |
 | `oblikovati.viewport.click{…}` | `x float64`, `y float64`, `point *types.Point`, `button string`, `shift bool`, `ctrl bool`, `alt bool` | Click in the 3D viewport like a user, driving the ACTIVE command (start it first with execute_command) or making a selection. Give point [x,y,z] in model space (easiest — the host projects it) or x/y in viewport pixels. Returns the pixel clicked and the command still running ("" once it finished). Use this to exercise interactive behaviour — constraint inference, previews, multi-click chains — that creating geometry directly cannot reach. |
 | `oblikovati.viewport.key{…}` | `key string`, `shift bool`, `ctrl bool`, `alt bool` | Press a key in the viewport, delivered to the ACTIVE command. "Escape" or "Enter" finishes a variable-length command (a continuous line chain, a spline), keeping what it drew; "Delete" removes the selection. Returns the command still running ("" once the key ended it). |
+| `oblikovati.viewport.scroll{…}` | `dx float64`, `dy float64`, `x float64`, `y float64`, `shift bool`, `ctrl bool`, `alt bool` | Scroll the mouse wheel in the 3D viewport. dy zooms toward the cursor (positive = in), dx is the horizontal wheel axis (delivered but unbound). x/y locate the cursor (viewport centre if omitted). Returns the command still running ("" if none). |
 | `oblikovati.viewport.setMeshColors{…}` | `on bool`, `perTriangle bool` | Turn the mesh-debug-colors render on/off: every B-rep face — or every TRIANGLE when perTriangle:true — is painted a distinct color, so capture_viewport lets you map a region back to a face/triangle index in the mesh data. |
 | `oblikovati.viewport.setNormalDebug{…}` | `on bool` | Turn the viewport's normal-debug render on/off: shaded triangles draw front-facing GREEN and back-facing RED, so capture_viewport reveals winding / flipped-normal defects. |
 
