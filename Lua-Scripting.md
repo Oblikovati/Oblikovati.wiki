@@ -183,7 +183,7 @@ print("lines = " .. lines)
 
 ## API reference
 
-Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 650 methods across 89 groups.
+Every method below is callable two ways: the typed group form shown, or the generic `oblikovati.call("group.method", { … })`. Arguments are passed in a single table; the columns list each table key and its type. There are 639 methods across 87 groups.
 
 ### addins
 
@@ -413,12 +413,9 @@ Every method below is callable two ways: the typed group form shown, or the gene
 
 | Call | Arguments | Description |
 | --- | --- | --- |
-| `oblikovati.clientGraphics.delete{…}` | `clientId string` | Delete a client-graphics overlay by id. |
 | `oblikovati.clientGraphics.list{…}` | — | List the add-in's client-graphics overlays (id, visibility). |
 | `oblikovati.clientGraphics.listColorMappers{…}` | — | List the registered named color mappers. |
-| `oblikovati.clientGraphics.registerColorMapper{…}` | `name string`, `mapper GraphicsColorMapper` | Register a named, reusable heatmap color mapper shared across overlays. |
 | `oblikovati.clientGraphics.set{…}` | `clientId string`, `lane string`, `visible *bool`, `nodes []GraphicsNode` | Create or replace a named client-graphics overlay (declarative nodes/primitives drawn in the viewport, e.g. sim results). |
-| `oblikovati.clientGraphics.setVisible{…}` | `clientId string`, `visible bool` | Show or hide a client-graphics overlay by id. |
 
 ### colorSchemes
 
@@ -743,14 +740,6 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.freeform.moveVertices{…}` | `id uint64`, `vertices []int`, `translation []float64` | Translates the selected cage vertices (by cage index) by [dx,dy,dz] in document units, e.g. |
 | `oblikovati.freeform.setLevel{…}` | `id uint64`, `level int` | Changes the subdivision level a placed freeform feature's cage is evaluated at, e.g. |
 
-### graphicsNode
-
-| Call | Arguments | Description |
-| --- | --- | --- |
-| `oblikovati.graphicsNode.setSelectable{…}` | `clientId string`, `nodeId string`, `selectable bool` | Toggle whether one client-graphics node (by id) is pickable. |
-| `oblikovati.graphicsNode.setTransform{…}` | `clientId string`, `nodeId string`, `transform []float64` | Move one client-graphics node (by id) without resending its mesh. |
-| `oblikovati.graphicsNode.setVisible{…}` | `clientId string`, `nodeId string`, `visible bool` | Show or hide one client-graphics node (by id) without resending its mesh. |
-
 ### help
 
 | Call | Arguments | Description |
@@ -773,13 +762,6 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.interaction.setNotice{…}` | `message string` | Shows a short, transient message in the host status bar (the host clears it on the next user input). |
 | `oblikovati.interaction.state{…}` | — | Reports whether an interactive tool/command is active or a transaction is open. |
-
-### interactionGraphics
-
-| Call | Arguments | Description |
-| --- | --- | --- |
-| `oblikovati.interactionGraphics.clear{…}` | — | Clear the transient interaction-graphics overlay. |
-| `oblikovati.interactionGraphics.update{…}` | `lane string`, `nodes []GraphicsNode` | Set the transient interaction-graphics overlay (a short-lived preview/highlight pass, replaced each call). |
 
 ### interference
 
@@ -903,10 +885,8 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | --- | --- | --- |
 | `oblikovati.parameters.add{…}` | `name string`, `expression string`, `valueType string`, `kind string` | Add a parameter: numeric (default), text, or boolean; user (default) or model kind. |
 | `oblikovati.parameters.convert{…}` | `name string`, `targetKind string` | Convert a parameter's kind (user/model/reference), preserving its name, expression and dependents. Converting to "reference" makes it read-only. A built-in/auto or derived parameter cannot be converted. |
-| `oblikovati.parameters.delete{…}` | `name string` | Removes a parameter by name. |
 | `oblikovati.parameters.dependents{…}` | `name string` | Returns the names of the parameters whose expressions read this one. |
 | `oblikovati.parameters.derivedTables.add{…}` | `sourceDocument string`, `linked []string` | Links parameters from another document into this one, returning the created table. |
-| `oblikovati.parameters.derivedTables.delete{…}` | `id int` | Removes a table and its derived parameters. |
 | `oblikovati.parameters.derivedTables.list{…}` | — | Returns the active document's derived parameter tables (part or assembly) with their links, candidates, and health. |
 | `oblikovati.parameters.derivedTables.setLinked{…}` | `id int`, `linked []string` | Replaces a table's linked subset — newly linked names gain derived parameters, unlinked ones lose theirs — and returns the updated table. |
 | `oblikovati.parameters.drivenBy{…}` | `name string` | Returns the names of the parameters this parameter's expression reads. |
@@ -916,7 +896,6 @@ Every method below is callable two ways: the typed group form shown, or the gene
 | `oblikovati.parameters.getSettings{…}` | — | Returns the document's parameter settings. |
 | `oblikovati.parameters.groups.add{…}` | `internalName string`, `displayName string`, `clientId string` | Creates an empty custom group keyed by an immutable internal name; an empty display name defaults to it. |
 | `oblikovati.parameters.groups.addMember{…}` | `internalName string`, `parameter string` | Adds a parameter to a group (membership in other groups is untouched) and returns the updated group. |
-| `oblikovati.parameters.groups.delete{…}` | `internalName string`, `deleteParameters bool` | Removes a group; args.DeleteParameters opts into also deleting the member parameters (otherwise the members stay, only the group goes). |
 | `oblikovati.parameters.groups.list{…}` | — | Returns the active document's custom parameter groups (part or assembly) with their members, in creation order. |
 | `oblikovati.parameters.groups.removeMember{…}` | `internalName string`, `parameter string` | Detaches a parameter from a group — the parameter itself is kept — and returns the updated group. |
 | `oblikovati.parameters.groups.setDisplayName{…}` | `internalName string`, `displayName string` | Edits a group's display name (the internal name can never change) and returns the updated group. |
